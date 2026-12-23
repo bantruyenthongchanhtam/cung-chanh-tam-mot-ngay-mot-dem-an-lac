@@ -1,0 +1,2157 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cùng Chánh Tâm - Một Ngày Một Đêm An Lạc</title>
+
+  <!-- Favicon (hỗ trợ cả trình duyệt máy tính và điện thoại) -->
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/favicon.png" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Be Vietnam Pro & Lora (Hỗ trợ tiếng Việt chuẩn đẹp, trang nhã) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Cấu hình Tailwind tùy chỉnh bảng màu An Lạc / Thiền Vị -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'Inter', 'sans-serif'],
+            serif: ['"Lora"', 'Georgia', 'serif'],
+          },
+          colors: {
+            lotus: {
+              50: '#FAF8F3',
+              100: '#F3EEE3',
+              200: '#E5DAC5',
+              300: '#D4BE9B',
+              400: '#C09C6B',
+              500: '#A97E46',
+              600: '#8C6434',
+              700: '#6F4E29',
+              800: '#553C21',
+              900: '#3D2B18',
+            },
+            sage: {
+              50: '#F1F6F3',
+              100: '#DCE9E2',
+              200: '#BAD3C6',
+              500: '#4A7C66',
+              600: '#396350',
+              700: '#2C4E3F',
+              800: '#213B30',
+              900: '#162921',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      background-color: #FAF8F3;
+      color: #2C2A26;
+    }
+    /* Thanh cuộn tinh tế cho thanh tab ngang trên điện thoại */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Hiệu ứng chuyển tab mượt mà */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.35s ease-out forwards;
+    }
+    /* Kiểu bảng khung chương trình trang trọng giống văn bản in */
+    .formal-schedule-table {
+      border-collapse: collapse;
+      width: 100%;
+    }
+    .formal-schedule-table th,
+    .formal-schedule-table td {
+      border: 1px solid #3D2B18;
+    }
+    /* Hiệu ứng loader hoa sen nhẹ nhàng khi chuyển tab */
+    @keyframes lotusRipple {
+      0% { transform: scale(0.88); opacity: 0.7; }
+      70% { transform: scale(1.28); opacity: 0; }
+      100% { transform: scale(1.28); opacity: 0; }
+    }
+    .lotus-ripple {
+      animation: lotusRipple 1.6s ease-out infinite;
+    }
+    @keyframes loaderBarSlide {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(260%); }
+    }
+    .loader-bar-slide {
+      animation: loaderBarSlide 1.1s ease-in-out infinite;
+    }
+    /* Hiệu ứng mở popup chuẩn bị nhẹ nhàng */
+    @keyframes modalPopIn {
+      from { opacity: 0; transform: scale(0.95) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-modal-pop {
+      animation: modalPopIn 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col pb-24 md:pb-8 overflow-x-hidden">
+
+  <!-- ==================== HEADER / BANNER KHÓA TU ==================== -->
+  <header class="relative bg-gradient-to-br from-sage-800 via-sage-700 to-lotus-800 text-white overflow-hidden shadow-md">
+    <!-- Họa tiết hoa sen trang trí mờ -->
+    <div class="absolute inset-0 opacity-10 pointer-events-none flex items-center justify-end pr-4 md:pr-16">
+      <svg class="w-64 h-64 md:w-80 md:h-80" viewBox="0 0 200 200" fill="currentColor">
+        <path d="M100 20 C115 55, 130 85, 100 130 C70 85, 85 55, 100 20 Z" />
+        <path d="M100 130 C135 110, 165 85, 170 50 C140 60, 115 90, 100 130 Z" />
+        <path d="M100 130 C65 110, 35 85, 30 50 C60 60, 85 90, 100 130 Z" />
+        <path d="M100 135 C140 135, 175 120, 190 95 C155 95, 125 112, 100 135 Z" />
+        <path d="M100 135 C60 135, 25 120, 10 95 C45 95, 75 112, 100 135 Z" />
+        <ellipse cx="100" cy="148" rx="68" ry="8" opacity="0.6" />
+      </svg>
+    </div>
+
+    <div class="relative max-w-5xl mx-auto px-4 sm:px-6 pt-5 pb-6 md:pt-7 md:pb-8">
+      <!-- Tiêu đề chính -->
+      <div class="max-w-3xl">
+        <p class="text-amber-200/90 text-xs sm:text-sm uppercase tracking-widest font-semibold mb-1.5">
+          Cổng Thông Tin Khóa Tu
+        </p>
+        <h1 class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold leading-snug tracking-tight mb-3">
+          Cùng Chánh Tâm<br class="sm:hidden" /> Một Ngày Một Đêm An Lạc
+        </h1>
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-sm text-white/90">
+          <span class="inline-flex items-center gap-1.5">
+            <i data-lucide="calendar-days" class="w-4 h-4 text-amber-300"></i>
+            31/12/2026 – 01/01/2027
+          </span>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=16.4596993,107.5408373" target="_blank" rel="noopener noreferrer"
+            title="Mở vị trí Tự Viện Phước Duyên trên Google Maps"
+            class="inline-flex items-center gap-1.5 hover:text-amber-200 underline decoration-white/40 underline-offset-2 transition">
+            <i data-lucide="map-pin" class="w-4 h-4 text-amber-300"></i>
+            <span>Tự Viện Phước Duyên, TP. Huế</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Thẻ trạng thái trực tiếp (Đếm ngược / Hoạt động đang diễn ra) -->
+      <div id="liveStatusBanner" class="mt-5 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-amber-400/20 border border-amber-300/30 flex items-center justify-center shrink-0">
+            <i data-lucide="sparkles" class="w-5 h-5 text-amber-200"></i>
+          </div>
+          <div>
+            <p id="liveStatusLabel" class="text-xs uppercase tracking-wider text-amber-200 font-semibold">Đang kiểm tra lịch trình...</p>
+            <p id="liveStatusText" class="text-sm sm:text-base font-semibold text-white"></p>
+          </div>
+        </div>
+        <div id="liveCountdownBadge" class="inline-flex items-center gap-2 bg-black/20 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-semibold text-amber-100 self-start sm:self-center">
+          <i data-lucide="clock" class="w-4 h-4 text-amber-300"></i>
+          <span id="countdownTimer">--:--:--</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== THANH ĐIỀU HƯỚNG DESKTOP / TABLET ==================== -->
+  <nav class="sticky top-0 z-30 bg-lotus-50/95 backdrop-blur-md border-b border-lotus-200/80 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between gap-3 py-2.5">
+        <!-- Danh sách tab sinh tự động từ DEFAULT_SHEETS -->
+        <div id="desktopTabs" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-0.5">
+          <!-- Render bằng JS -->
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== NỘI DUNG CHÍNH ==================== -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-7">
+    <!-- Khung chứa nội dung từng Sheet -->
+    <div id="sheetContentContainer" class="animate-fade-up">
+      <!-- Render bằng JS -->
+    </div>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 border-t border-lotus-200/70 text-center text-xs sm:text-sm text-lotus-700">
+    <p class="font-serif italic text-lotus-800 mb-1">“Nguyện sống bằng cả trái tim, sống và làm việc bằng tâm chân chánh”</p>
+    <p>Ban Tổ Chức Khóa Tu • Học Chúng Chánh Tâm – Tự Viện Phước Duyên, TP. Huế</p>
+  </footer>
+
+  <!-- ==================== THANH ĐIỀU HƯỚNG DƯỚI CÙNG CHO ĐIỆN THOẠI ==================== -->
+  <nav id="mobileBottomNav" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-lotus-200 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] px-2 py-1.5">
+    <div id="mobileTabs" class="flex items-center justify-around gap-1 max-w-md mx-auto">
+      <!-- Render bằng JS -->
+    </div>
+  </nav>
+
+  <!-- ==================== TOAST THÔNG BÁO (THAY THẾ ALERT) ==================== -->
+  <div id="toastContainer" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-xs w-full"></div>
+
+  <!-- ==================== MODAL PHÓNG TO SƠ ĐỒ CHÙA ==================== -->
+  <div id="mapZoomModal" onclick="closeMapZoomModal()" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div onclick="event.stopPropagation()" class="relative max-w-6xl w-full max-h-[92vh] flex flex-col items-center">
+      <button onclick="closeMapZoomModal()" aria-label="Đóng ảnh phóng to"
+        class="self-end mb-2 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-semibold border border-white/20 transition">
+        <i data-lucide="x" class="w-4 h-4"></i>
+        <span>Đóng</span>
+      </button>
+      <div class="w-full overflow-auto rounded-2xl bg-black/40 border border-white/15">
+        <img id="mapZoomImg" src="" alt="Sơ đồ các địa điểm tại Tự Viện Phước Duyên" class="w-full h-auto max-h-[82vh] object-contain mx-auto" />
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL NỘI DUNG CẦN CHUẨN BỊ ==================== -->
+  <div id="preparationModal" role="dialog" aria-modal="true" aria-labelledby="preparationModalTitle"
+    onclick="closePreparationModal()"
+    class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()"
+      class="animate-modal-pop w-full max-w-md bg-white rounded-2xl border border-lotus-200 shadow-2xl overflow-hidden">
+      <!-- Đầu popup -->
+      <div class="bg-gradient-to-r from-lotus-100 to-sage-50 border-b border-lotus-200/80 px-5 py-4 flex items-start justify-between gap-3">
+        <div class="flex items-start gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-amber-100 border border-amber-200 text-amber-600 flex items-center justify-center shrink-0 mt-0.5">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2l2.92 6.26L21.5 9.27l-4.75 4.63 1.12 6.53L12 17.27 6.13 20.43l1.12-6.53L2.5 9.27l6.58-1.01L12 2z" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h3 id="preparationModalTitle" class="font-serif text-base sm:text-lg font-bold text-lotus-900 leading-snug">
+              Nội Dung Cần Chuẩn Bị
+            </h3>
+            <p id="preparationModalMeta" class="text-xs text-lotus-600 mt-0.5"></p>
+          </div>
+        </div>
+        <button type="button" onclick="closePreparationModal()" aria-label="Đóng thông báo chuẩn bị"
+          class="p-1.5 -mr-1.5 -mt-1 rounded-xl text-lotus-500 hover:text-lotus-800 hover:bg-white/80 transition shrink-0">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Thân popup -->
+      <div class="px-5 py-4 sm:py-5 space-y-3.5">
+        <p id="preparationModalActivity" class="font-serif text-sm sm:text-base font-bold text-sage-800 leading-snug"></p>
+        <div id="preparationModalContent"
+          class="bg-lotus-50 border border-lotus-200/90 rounded-xl p-4 space-y-2.5 max-h-[55vh] overflow-y-auto">
+          <!-- Nội dung chuẩn bị render bằng JS -->
+        </div>
+      </div>
+
+      <!-- Chân popup -->
+      <div class="px-5 pb-4 pt-1 flex justify-end">
+        <button type="button" onclick="closePreparationModal()"
+          class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-sage-700 hover:bg-sage-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+          Đã hiểu
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    /**
+     * ============================================================================
+     * PHẦN 1: CẤU HÌNH GOOGLE SHEET CHÍNH THỨC
+     * ============================================================================
+     * Khi có thêm sheet mới (VD: THONG_BAO, PHAN_NHOM, THUC_DON...), chỉ cần thêm
+     * 1 dòng vào DEFAULT_SHEETS với type: "generic" — web sẽ tự động hiển thị!
+     */
+    const DEFAULT_SHEET_ID = "19CoRPOydrG4G4HbXO9rdGLfcGz2Mm2FQgotKMFJH-2o";
+
+    const DEFAULT_SHEETS = [
+      {
+        id: "schedule",
+        sheetName: "KHUNG_CHUONG_TRINH",
+        label: "Chương trình",
+        shortLabel: "Lịch trình",
+        icon: "calendar-clock",
+        type: "schedule"
+      },
+      {
+        id: "rules",
+        sheetName: "NOI_QUY",
+        label: "Nội quy khóa tu",
+        shortLabel: "Nội quy",
+        icon: "scroll-text",
+        type: "rules"
+      },
+      {
+        id: "zalo",
+        sheetName: "ZALO_GROUP",
+        label: "Nhóm Zalo",
+        shortLabel: "Nhóm Zalo",
+        icon: "message-circle",
+        type: "zalo"
+      },
+      {
+        id: "map",
+        sheetName: "SO_DO_CHUA",
+        label: "Sơ đồ chùa",
+        shortLabel: "Sơ đồ",
+        icon: "map",
+        type: "map"
+      },
+      {
+        id: "directions",
+        sheetName: "DUONG_DEN_CHUA",
+        label: "Đường đến chùa",
+        shortLabel: "Đường đi",
+        icon: "navigation",
+        type: "directions"
+      }
+    ];
+
+    /**
+     * Đường dẫn ảnh sơ đồ chùa:
+     * Đặt file ảnh "image_ec61fc.jpg" cùng thư mục với index.html khi đưa lên web,
+     * hoặc thay bằng đường dẫn URL ảnh công khai.
+     */
+    const TEMPLE_MAP_IMAGE_URL = "image_ec61fc.jpg";
+
+    /**
+     * Cấu hình hướng dẫn đường đến chùa bằng video Google Drive:
+     * - Sau khi có video trên Google Drive, bật quyền chia sẻ
+     *   "Bất kỳ ai có đường liên kết đều có thể xem" (Viewer).
+     * - Dán đường dẫn Drive vào trường `driveUrl` bên dưới — trang web sẽ tự động
+     *   chuyển sang trình phát nhúng (/preview) tương thích máy tính và điện thoại.
+     * - Bạn có thể thêm nhiều mục vào mảng `videos` nếu có nhiều lộ trình khác nhau.
+     */
+    const DIRECTIONS_CONFIG = {
+      placeName: "Tự Viện Phước Duyên",
+      address: "8/60 Phạm Tu, Phường Kim Long, TP. Huế",
+      coordinates: "16.4596993, 107.5408373",
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=16.4596993,107.5408373",
+      videos: [
+        {
+          id: "main",
+          title: "Video hướng dẫn đường đến Tự Viện Phước Duyên",
+          subtitle: "Lộ trình di chuyển chi tiết vào cổng chùa dành cho khóa sinh",
+          duration: "",
+          driveUrl: "https://drive.google.com/file/d/1fA_GZhnHoG2H_ptEjMtsE12OC-8i9Anf/view?usp=sharing"
+        }
+      ]
+    };
+
+    /**
+     * ============================================================================
+     * PHẦN 2: DỮ LIỆU DỰ PHÒNG (FALLBACK_DATA) & ĐỊA ĐIỂM SƠ ĐỒ (TEMPLE_LOCATIONS)
+     * ============================================================================
+     * Dữ liệu này hiển thị tức thì trước khi Google Sheet tải xong hoặc khi
+     * trình duyệt không kết nối được tới Google Sheets.
+     */
+    const FALLBACK_DATA = {
+      KHUNG_CHUONG_TRINH: [
+        { "STT": "1", "Ngày": "2026-12-31", "Giờ bắt đầu": "17:30", "Giờ kết thúc": "18:30", "Khung giờ": "17h30 - 18h30", "Tên hoạt động": "Dược thực", "Ghi chú": "", "Nổi bật": "FALSE", "Chuẩn bị": "Thời gian dùng cơm là vào lúc 17h30~18h30\nCác bạn vui lòng đến đúng giờ để dùng cơm. Sau thời gian trên sẽ không còn phục vụ nữa!" },
+        { "STT": "2", "Ngày": "2026-12-31", "Giờ bắt đầu": "18:30", "Giờ kết thúc": "19:00", "Khung giờ": "18h30 - 19h00", "Tên hoạt động": "Báo danh, sinh hoạt nhóm", "Ghi chú": "Cất hành lý", "Nổi bật": "FALSE", "Chuẩn bị": "Các bạn chuẩn bị một phần quà, sau đó nộp lại cho bạn Hướng dẫn chính\nBạn hướng dẫn chính nộp lại cho BTC ở phòng Thầy" },
+        { "STT": "3", "Ngày": "2026-12-31", "Giờ bắt đầu": "19:00", "Giờ kết thúc": "20:30", "Khung giờ": "19h00 - 20h30", "Tên hoạt động": "Khai khóa, Pháp thoại", "Ghi chú": "Có chương trình riêng", "Nổi bật": "FALSE", "Chuẩn bị": "" },
+        { "STT": "4", "Ngày": "2026-12-31", "Giờ bắt đầu": "20:30", "Giờ kết thúc": "22:00", "Khung giờ": "20h30 - 22h00", "Tên hoạt động": "Sinh hoạt nhóm", "Ghi chú": "", "Nổi bật": "FALSE", "Chuẩn bị": "" },
+        { "STT": "5", "Ngày": "2026-12-31", "Giờ bắt đầu": "22:00", "Giờ kết thúc": "00:30", "Khung giờ": "22h00 - 00h30", "Tên hoạt động": "Lễ ước nguyện khúc giao mùa", "Ghi chú": "Có chương trình riêng", "Nổi bật": "TRUE", "Chuẩn bị": "" },
+        { "STT": "6", "Ngày": "2027-01-01", "Giờ bắt đầu": "00:30", "Giờ kết thúc": "04:00", "Khung giờ": "00h30 - 04h00", "Tên hoạt động": "Chỉ tịnh", "Ghi chú": "", "Nổi bật": "FALSE", "Chuẩn bị": "" },
+        { "STT": "7", "Ngày": "2027-01-01", "Giờ bắt đầu": "04:00", "Giờ kết thúc": "05:00", "Khung giờ": "04h00 - 05h00", "Tên hoạt động": "Ngồi thiền, tụng kinh", "Ghi chú": "", "Nổi bật": "FALSE", "Chuẩn bị": "" },
+        { "STT": "8", "Ngày": "2027-01-01", "Giờ bắt đầu": "05:00", "Giờ kết thúc": "06:00", "Khung giờ": "05h00 - 06h00", "Tên hoạt động": "Chấp tác, vệ sinh cá nhân", "Ghi chú": "", "Nổi bật": "FALSE", "Chuẩn bị": "" },
+        { "STT": "9", "Ngày": "2027-01-01", "Giờ bắt đầu": "06:00", "Giờ kết thúc": "07:00", "Khung giờ": "06h00 - 07h00", "Tên hoạt động": "Tảo thực", "Ghi chú": "", "Nổi bật": "FALSE", "Chuẩn bị": "" },
+        { "STT": "10", "Ngày": "2027-01-01", "Giờ bắt đầu": "07:00", "Giờ kết thúc": "10:30", "Khung giờ": "07h00 - 10h30", "Tên hoạt động": "Cùng nấu bằng tâm thương", "Ghi chú": "", "Nổi bật": "TRUE", "Chuẩn bị": "" },
+        { "STT": "11", "Ngày": "2027-01-01", "Giờ bắt đầu": "10:30", "Giờ kết thúc": "12:00", "Khung giờ": "10h30 - 12h00", "Tên hoạt động": "Thọ trai, chấm điểm", "Ghi chú": "", "Nổi bật": "FALSE", "Chuẩn bị": "" },
+        { "STT": "12", "Ngày": "2027-01-01", "Giờ bắt đầu": "12:00", "Giờ kết thúc": "12:30", "Khung giờ": "12h00 - 12h30", "Tên hoạt động": "Chấp tác", "Ghi chú": "", "Nổi bật": "FALSE", "Chuẩn bị": "" },
+        { "STT": "13", "Ngày": "2027-01-01", "Giờ bắt đầu": "12:30", "Giờ kết thúc": "13:30", "Khung giờ": "12h30 - 13h30", "Tên hoạt động": "Chỉ tịnh", "Ghi chú": "", "Nổi bật": "FALSE", "Chuẩn bị": "" },
+        { "STT": "14", "Ngày": "2027-01-01", "Giờ bắt đầu": "13:30", "Giờ kết thúc": "14:00", "Khung giờ": "13h30 - 14h00", "Tên hoạt động": "Thức chúng, vệ sinh cá nhân", "Ghi chú": "", "Nổi bật": "FALSE", "Chuẩn bị": "" },
+        { "STT": "15", "Ngày": "2027-01-01", "Giờ bắt đầu": "14:00", "Giờ kết thúc": "15:00", "Khung giờ": "14h00 - 15h00", "Tên hoạt động": "Sinh hoạt theo nhóm", "Ghi chú": "", "Nổi bật": "FALSE", "Chuẩn bị": "" },
+        { "STT": "16", "Ngày": "2027-01-01", "Giờ bắt đầu": "15:00", "Giờ kết thúc": "16:00", "Khung giờ": "15h00 - 16h00", "Tên hoạt động": "Pháp thoại", "Ghi chú": "", "Nổi bật": "FALSE", "Chuẩn bị": "" },
+        { "STT": "17", "Ngày": "2027-01-01", "Giờ bắt đầu": "16:00", "Giờ kết thúc": "17:00", "Khung giờ": "16h00 - 17h00", "Tên hoạt động": "Bế mạc", "Ghi chú": "", "Nổi bật": "TRUE", "Chuẩn bị": "" }
+      ],
+      NOI_QUY: [
+        { "STT": "1", "Nội dung": "Luôn cung kính, nghe lời Quý Thầy; nghe theo hiệu lệnh, nhắc nhở của các bạn trong Ban tổ chức (BTC)." },
+        { "STT": "2", "Nội dung": "Khi nghe hiệu lệnh tập trung thì lập tức tập trung theo chúng, ngay thẳng, trật tự." },
+        { "STT": "3", "Nội dung": "Hoan hỷ, hòa nhã, yêu thương và giúp đỡ bạn đồng tu." },
+        { "STT": "4", "Nội dung": "Giữ oai nghi lúc đi, đứng, nằm, ngồi." },
+        { "STT": "5", "Nội dung": "Không sử dụng điện thoại di động, ipad, máy tính và các vật dụng điện tử khác." },
+        { "STT": "6", "Nội dung": "Không hút thuốc hay sử dụng các chất kích thích." },
+        { "STT": "7", "Nội dung": "Bảo vệ cảnh quan khuôn viên chùa. Không xả rác bừa bãi, để đồ đạc (bồ đoàn, tọa cụ, chén, dĩa, vật dụng trong chùa, dụng cụ trong nhà vệ sinh…) vào lại vị trí cũ sau khi sử dụng." },
+        { "STT": "8", "Nội dung": "Không ăn ngủ phi thời. Giờ nghe giảng, tu tập, ăn cơm, chỉ tịnh phải giữ im lặng." },
+        { "STT": "9", "Nội dung": "Nam nữ tuyệt đối không được ngồi riêng tâm sự, không được qua lại khu vực của nhau vào thời khóa chỉ tịnh." },
+        { "STT": "10", "Nội dung": "Không được ra khỏi phạm vi chùa trong suốt thời gian khóa tu khi không có sự đồng ý của BTC." },
+        { "STT": "11", "Nội dung": "Không được cười đùa gây mất trật tự." },
+        { "STT": "12", "Nội dung": "Không lớn tiếng nói lời thô tục, tranh cãi và đánh nhau." },
+        { "STT": "13", "Nội dung": "Ngủ dậy phải xếp mùng mền, chiếu gối gọn gàng và ngay ngắn." },
+        { "STT": "14", "Nội dung": "Không được tự ý bẻ cành, hái quả trong khuôn viên chùa." }
+      ],
+      ZALO_GROUP: [
+        { "Tên nhóm": "Nhóm Chung Khóa Tu", "Mô tả": "Nhóm chung của BTC và toàn bộ khóa sinh khóa tu “Cùng Chánh Tâm Một Ngày Một Đêm An Lạc”.", "Ghi chú": "Bắt buộc tham gia", "Link": "" },
+        { "Tên nhóm": "Nhóm Chánh Tâm Nhỏ", "Mô tả": "Nhóm sinh hoạt dành cho khóa sinh thuộc chúng Chánh Tâm Nhỏ.", "Ghi chú": "", "Link": "" },
+        { "Tên nhóm": "Nhóm Tâm An", "Mô tả": "Nhóm sinh hoạt dành cho khóa sinh thuộc chúng Tâm An.", "Ghi chú": "", "Link": "" },
+        { "Tên nhóm": "Nhóm Hít Thở Mỉm Cười", "Mô tả": "Nhóm sinh hoạt dành cho khóa sinh thuộc chúng Hít Thở Mỉm Cười.", "Ghi chú": "", "Link": "" },
+        { "Tên nhóm": "Nhóm Nắng Yêu Thương", "Mô tả": "Nhóm sinh hoạt dành cho khóa sinh thuộc chúng Nắng Yêu Thương.", "Ghi chú": "", "Link": "" },
+        { "Tên nhóm": "Nhóm Thích Yêu Thương", "Mô tả": "Nhóm sinh hoạt dành cho khóa sinh thuộc chúng Thích Yêu Thương.", "Ghi chú": "", "Link": "" },
+        { "Tên nhóm": "Nhóm Tương Sinh", "Mô tả": "Nhóm sinh hoạt dành cho khóa sinh thuộc chúng Tương Sinh.", "Ghi chú": "", "Link": "" }
+      ]
+    };
+
+    /** Danh sách tọa độ và thông tin 12 khu vực trên sơ đồ Tự Viện Phước Duyên */
+    const TEMPLE_LOCATIONS = [
+      { code: "1", group: "blue", x: 690, y: 668, title: "Cổng chùa", detail: "Lối vào chính và khu vực đón tiếp khóa sinh" },
+      { code: "2", group: "blue", x: 685, y: 468, title: "Chánh Điện & Như Lai Thiền Đường", detail: "Tầng 1: Như Lai Thiền Đường (Lớp học) • Tầng 2: Chánh Điện" },
+      { code: "3", group: "blue", x: 650, y: 405, title: "Hậu tổ", detail: "Tầng 2: Hậu tổ" },
+      { code: "4", group: "blue", x: 574, y: 262, title: "Điện thánh", detail: "Tầng 2: Điện thánh" },
+      { code: "5", group: "blue", x: 568, y: 472, title: "Rạp Văn Phòng", detail: "Khu vực sân trước Văn Phòng" },
+      { code: "6", group: "amber", x: 498, y: 375, title: "Văn Phòng & Tịnh Quang", detail: "Tầng 1: Văn Phòng • Tầng 2: Tịnh Quang" },
+      { code: "7", group: "amber", x: 312, y: 474, title: "Hồ Tâm", detail: "Khu tiểu cảnh giữa sân gạch" },
+      { code: "8", group: "amber", x: 112, y: 458, title: "Khu nhà 8", detail: "Hầm: Tầng hầm • Tầng 2: Tịnh Nhân • Tầng 3: Thư viện" },
+      { code: "8-1", group: "amber", x: 208, y: 525, title: "Phòng lớn", detail: "Tầng 1: Phòng lớn" },
+      { code: "8-2", group: "amber", x: 199, y: 478, title: "Phòng nhỏ 1", detail: "Tầng 1: Phòng nhỏ 1" },
+      { code: "8-3", group: "amber", x: 190, y: 432, title: "Phòng nhỏ 2", detail: "Tầng 1: Phòng nhỏ 2" },
+      { code: "9", group: "amber", x: 345, y: 274, title: "Cầu bưởi", detail: "Hành lang nối nhà 8 và Văn Phòng" },
+      { code: "10", group: "amber", x: 238, y: 174, title: "Bến tre", detail: "Khu vực cây xanh phía sau nhà 8" },
+      { code: "11", group: "green", x: 836, y: 242, title: "Bếp & Đoàn quán", detail: "Tầng 1: Bếp • Tầng 2: Đoàn quán" },
+      { code: "12", group: "green", x: 906, y: 344, title: "Bếp & Lớp học Anh văn", detail: "Tầng 1: Bếp • Tầng 2: Lớp học Anh văn" }
+    ];
+
+    /**
+     * ============================================================================
+     * PHẦN 3: TRẠNG THÁI ỨNG DỤNG (APP STATE)
+     * ============================================================================
+     */
+    const appState = {
+      activeTabId: DEFAULT_SHEETS[0].id,
+      sheetData: {},
+      loadingSheets: {},
+      scheduleDayFilter: "ALL",
+      scheduleSearch: "",
+      rulesLargeText: false,
+      mapSearch: "",
+      activeMapCode: null,
+      mapImageFailed: false,
+      activeVideoId: DIRECTIONS_CONFIG.videos[0].id,
+      directionsAspect: "16:9",
+      isSwitchingTab: false,
+      tabSwitchTimer: null
+    };
+
+    /**
+     * ============================================================================
+     * PHẦN 4: TIỆN ÍCH CHUNG (UTILS)
+     * ============================================================================
+     */
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function normalizeKey(str) {
+      return String(str || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/đ/g, "d")
+        .replace(/[^a-z0-9]/g, "");
+    }
+
+    /** Tìm giá trị cột linh hoạt dựa theo danh sách từ khóa tên cột */
+    function getField(row, possibleKeys) {
+      if (!row || typeof row !== "object") return "";
+      const keys = Object.keys(row);
+      for (const target of possibleKeys) {
+        if (row[target] !== undefined && row[target] !== null && String(row[target]).trim() !== "") {
+          return String(row[target]).trim();
+        }
+      }
+      const normTargets = possibleKeys.map(normalizeKey);
+      for (const k of keys) {
+        const nk = normalizeKey(k);
+        if (normTargets.includes(nk)) {
+          const val = row[k];
+          if (val !== undefined && val !== null && String(val).trim() !== "") {
+            return String(val).trim();
+          }
+        }
+      }
+      return "";
+    }
+
+    function isTruthyFlag(val) {
+      const s = String(val || "").trim().toLowerCase();
+      return s === "true" || s === "1" || s === "có" || s === "yes" || s === "x";
+    }
+
+    /** Định dạng ngày từ YYYY-MM-DD hoặc DD/MM/YYYY sang DD/MM/YYYY */
+    function formatDateVN(dateStr) {
+      const s = String(dateStr || "").trim();
+      if (!s) return "";
+      const isoMatch = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+      if (isoMatch) {
+        return `${isoMatch[3].padStart(2, "0")}/${isoMatch[2].padStart(2, "0")}/${isoMatch[1]}`;
+      }
+      const gvizMatch = s.match(/^Date\((\d{4}),\s*(\d{1,2}),\s*(\d{1,2})\)/);
+      if (gvizMatch) {
+        const d = String(Number(gvizMatch[3])).padStart(2, "0");
+        const m = String(Number(gvizMatch[2]) + 1).padStart(2, "0");
+        return `${d}/${m}/${gvizMatch[1]}`;
+      }
+      return s;
+    }
+
+    /** Chuyển ngày + giờ thành đối tượng Date (giờ địa phương) */
+    function parseDateTime(dateStr, timeStr) {
+      const dVN = formatDateVN(dateStr);
+      const dm = dVN.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+      if (!dm) return null;
+      const day = Number(dm[1]);
+      const month = Number(dm[2]) - 1;
+      const year = Number(dm[3]);
+
+      const tm = String(timeStr || "").trim().match(/^(\d{1,2})[:hH](\d{2})/);
+      const hour = tm ? Number(tm[1]) : 0;
+      const minute = tm ? Number(tm[2]) : 0;
+      return new Date(year, month, day, hour, minute, 0);
+    }
+
+    /** Hiển thị thông báo dạng Toast (không dùng alert) */
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toastContainer");
+      if (!container) return;
+      const styles = {
+        success: "bg-sage-800 text-white border-sage-600",
+        error: "bg-red-800 text-white border-red-600",
+        info: "bg-lotus-900 text-white border-lotus-700"
+      };
+      const toast = document.createElement("div");
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2 transition-all duration-300 ${styles[type] || styles.info}`;
+      toast.innerHTML = `<span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(-8px)";
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    /** Sao chép văn bản an toàn (hỗ trợ cả iframe) */
+    function copyText(text, successMessage = "Đã sao chép đường dẫn!") {
+      try {
+        const tempInput = document.createElement("textarea");
+        tempInput.value = text;
+        tempInput.setAttribute("readonly", "");
+        tempInput.style.position = "absolute";
+        tempInput.style.left = "-9999px";
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempInput);
+        showToast(successMessage, "success");
+      } catch (err) {
+        showToast("Không thể sao chép tự động, bạn vui lòng chọn và copy thủ công.", "error");
+      }
+    }
+
+    /**
+     * ============================================================================
+     * PHẦN 5: ĐỌC DỮ LIỆU TRỰC TIẾP TỪ GOOGLE SHEETS (GVIZ JSON)
+     * ============================================================================
+     */
+    async function fetchGoogleSheet(sheetName) {
+      const url = `https://docs.google.com/spreadsheets/d/${DEFAULT_SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(sheetName)}`;
+      const response = await fetch(url);
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+      const text = await response.text();
+      const startIdx = text.indexOf("{");
+      const endIdx = text.lastIndexOf("}");
+      if (startIdx === -1 || endIdx === -1) {
+        throw new Error("Định dạng dữ liệu không hợp lệ");
+      }
+      const json = JSON.parse(text.substring(startIdx, endIdx + 1));
+      if (!json.table || !json.table.cols) {
+        return [];
+      }
+
+      const cols = json.table.cols.map((c, idx) => (c.label || c.id || `Cột ${idx + 1}`).trim());
+      const rows = (json.table.rows || []).map((r) => {
+        const obj = {};
+        cols.forEach((colName, i) => {
+          const cell = r.c ? r.c[i] : null;
+          if (!cell || (cell.v === null && !cell.f)) {
+            obj[colName] = "";
+          } else if (cell.f !== undefined && cell.f !== null && String(cell.f).trim() !== "") {
+            obj[colName] = String(cell.f).trim();
+          } else {
+            obj[colName] = String(cell.v).trim();
+          }
+        });
+        return obj;
+      });
+
+      // Lọc bỏ các hàng hoàn toàn trống
+      return rows.filter((row) => Object.values(row).some((v) => String(v).trim() !== ""));
+    }
+
+    /** Tải đồng bộ tất cả các sheet cấu hình */
+    async function refreshAllSheets(silent = false) {
+      const sheetsToFetch = DEFAULT_SHEETS.filter((s) => s.type !== "map" && s.type !== "directions");
+      let loadedLiveCount = 0;
+
+      await Promise.all(
+        sheetsToFetch.map(async (sheet) => {
+          appState.loadingSheets[sheet.sheetName] = true;
+          try {
+            const rows = await fetchGoogleSheet(sheet.sheetName);
+            if (rows && rows.length > 0) {
+              appState.sheetData[sheet.sheetName] = rows;
+              loadedLiveCount++;
+            } else if (!appState.sheetData[sheet.sheetName]) {
+              appState.sheetData[sheet.sheetName] = FALLBACK_DATA[sheet.sheetName] || [];
+            }
+          } catch (err) {
+            if (!appState.sheetData[sheet.sheetName]) {
+              appState.sheetData[sheet.sheetName] = FALLBACK_DATA[sheet.sheetName] || [];
+            }
+          } finally {
+            appState.loadingSheets[sheet.sheetName] = false;
+          }
+        })
+      );
+
+      // Không ngắt ngang loader nếu người dùng đang trong hiệu ứng chuyển tab
+      if (!appState.isSwitchingTab) {
+        renderCurrentTab();
+      }
+      updateLiveStatus();
+
+      if (!silent) {
+        if (loadedLiveCount > 0) {
+          showToast("Đã đồng bộ dữ liệu khóa tu mới nhất.", "success");
+        } else {
+          showToast("Đang hiển thị dữ liệu lưu sẵn.", "info");
+        }
+      }
+    }
+
+    /** Kích hoạt icon Lucide an toàn, không lỗi nếu CDN tải chậm */
+    function safeCreateIcons() {
+      try {
+        if (window.lucide && typeof window.lucide.createIcons === "function") {
+          window.lucide.createIcons();
+        }
+      } catch (err) {
+        console.warn("Không thể khởi tạo Lucide icons:", err);
+      }
+    }
+
+    /**
+     * ============================================================================
+     * PHẦN 6: ĐIỀU HƯỚNG TAB & TRẠNG THÁI TRỰC TIẾP / ĐẾM NGƯỢC
+     * ============================================================================
+     */
+    /** Hiển thị khung loader hoa sen nhẹ nhàng trong lúc chuyển tab */
+    function renderTabLoader(sheet) {
+      const container = document.getElementById("sheetContentContainer");
+      if (!container) return;
+
+      container.classList.remove("animate-fade-up");
+      void container.offsetWidth;
+      container.classList.add("animate-fade-up");
+
+      container.innerHTML = `
+        <div role="status" aria-live="polite"
+          class="bg-white/90 rounded-2xl border border-lotus-200/80 shadow-sm min-h-[260px] sm:min-h-[340px] px-6 py-12 flex flex-col items-center justify-center text-center gap-4">
+          <div class="relative w-16 h-16 flex items-center justify-center">
+            <span class="absolute inset-0 rounded-full bg-sage-100 lotus-ripple"></span>
+            <span class="absolute inset-0 rounded-full border-[3px] border-sage-100 border-t-sage-600 animate-spin"></span>
+            <svg class="w-7 h-7 text-sage-700 animate-pulse" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true">
+              <path d="M100 24 C114 56, 128 86, 100 128 C72 86, 86 56, 100 24 Z" />
+              <path d="M100 128 C134 110, 162 86, 168 52 C140 62, 114 90, 100 128 Z" opacity="0.82" />
+              <path d="M100 128 C66 110, 38 86, 32 52 C60 62, 86 90, 100 128 Z" opacity="0.82" />
+              <path d="M100 134 C138 134, 172 120, 186 96 C152 96, 124 112, 100 134 Z" opacity="0.6" />
+              <path d="M100 134 C62 134, 28 120, 14 96 C48 96, 76 112, 100 134 Z" opacity="0.6" />
+              <ellipse cx="100" cy="148" rx="64" ry="8" opacity="0.45" />
+            </svg>
+          </div>
+
+          <div class="space-y-2.5">
+            <p class="font-serif text-sm sm:text-base font-medium text-lotus-800">
+              Đang mở ${escapeHtml(sheet.label)}...
+            </p>
+            <div class="w-32 h-1 mx-auto rounded-full bg-lotus-100 overflow-hidden">
+              <div class="w-12 h-full rounded-full bg-gradient-to-r from-sage-500 to-lotus-400 loader-bar-slide"></div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function switchTab(tabId) {
+      const targetSheet = DEFAULT_SHEETS.find((s) => s.id === tabId);
+      if (!targetSheet || tabId === appState.activeTabId) return;
+
+      // Hủy bộ đếm chuyển tab cũ nếu người dùng bấm liên tiếp nhiều tab
+      if (appState.tabSwitchTimer) {
+        clearTimeout(appState.tabSwitchTimer);
+        appState.tabSwitchTimer = null;
+      }
+
+      appState.activeTabId = tabId;
+      appState.isSwitchingTab = true;
+      renderTabs();
+      renderTabLoader(targetSheet);
+
+      if (window.scrollY > 240) {
+        window.scrollTo({ top: 180, behavior: "smooth" });
+      }
+
+      appState.tabSwitchTimer = setTimeout(() => {
+        appState.isSwitchingTab = false;
+        appState.tabSwitchTimer = null;
+        renderCurrentTab();
+      }, 320);
+    }
+
+    /** Render danh sách tab trên cả Desktop (trên cùng) và Mobile (dưới cùng) */
+    function renderTabs() {
+      const desktopContainer = document.getElementById("desktopTabs");
+      const mobileContainer = document.getElementById("mobileTabs");
+
+      if (desktopContainer) {
+        desktopContainer.innerHTML = DEFAULT_SHEETS.map((sheet) => {
+          const isActive = sheet.id === appState.activeTabId;
+          const activeClass = isActive
+            ? "bg-sage-700 text-white shadow-sm"
+            : "text-lotus-800 hover:bg-lotus-100 hover:text-sage-800";
+          return `
+            <button type="button" onclick="switchTab('${escapeHtml(sheet.id)}')"
+              class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition ${activeClass}">
+              <i data-lucide="${escapeHtml(sheet.icon)}" class="w-4 h-4 shrink-0"></i>
+              <span>${escapeHtml(sheet.label)}</span>
+            </button>
+          `;
+        }).join("");
+      }
+
+      if (mobileContainer) {
+        mobileContainer.innerHTML = DEFAULT_SHEETS.map((sheet) => {
+          const isActive = sheet.id === appState.activeTabId;
+          const activeClass = isActive
+            ? "text-sage-700 bg-sage-50 font-semibold"
+            : "text-lotus-600 hover:text-sage-700";
+          return `
+            <button type="button" onclick="switchTab('${escapeHtml(sheet.id)}')"
+              class="flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-xl text-[10px] leading-tight transition ${activeClass}">
+              <i data-lucide="${escapeHtml(sheet.icon)}" class="w-4 h-4 shrink-0"></i>
+              <span class="truncate max-w-full">${escapeHtml(sheet.shortLabel || sheet.label)}</span>
+            </button>
+          `;
+        }).join("");
+      }
+
+      safeCreateIcons();
+    }
+
+    /** Chuẩn hóa danh sách hoạt động từ sheet KHUNG_CHUONG_TRINH */
+    function getScheduleEvents() {
+      const rawRows = appState.sheetData["KHUNG_CHUONG_TRINH"] || FALLBACK_DATA.KHUNG_CHUONG_TRINH || [];
+      return rawRows.map((row, idx) => {
+        const dateRaw = getField(row, ["Ngày", "Ngay", "Date"]);
+        const dateVN = formatDateVN(dateRaw);
+        const startStr = getField(row, ["Giờ bắt đầu", "Gio bat dau", "Start", "Bắt đầu"]);
+        const endStr = getField(row, ["Giờ kết thúc", "Gio ket thuc", "End", "Kết thúc"]);
+        let timeRange = getField(row, ["Khung giờ", "Khung gio", "Thời gian", "Thoi gian"]);
+        if (!timeRange && (startStr || endStr)) {
+          const fmt = (t) => String(t).replace(":", "h");
+          timeRange = endStr ? `${fmt(startStr)} - ${fmt(endStr)}` : fmt(startStr);
+        }
+
+        const activity = getField(row, ["Tên hoạt động", "Ten hoat dong", "Hoạt động", "Nội dung"]);
+        const note = getField(row, ["Ghi chú", "Ghi chu", "Lưu ý", "Note"]);
+        const highlight = isTruthyFlag(getField(row, ["Nổi bật", "Noi bat", "Highlight"]));
+        const preparation = getField(row, ["Chuẩn bị", "Chuan bi", "Cần chuẩn bị", "Can chuan bi", "Lưu ý chuẩn bị", "Preparation"]);
+
+        const startDT = parseDateTime(dateRaw, startStr);
+        let endDT = parseDateTime(dateRaw, endStr);
+        if (startDT && endDT && endDT.getTime() <= startDT.getTime()) {
+          // Hoạt động kéo dài qua nửa đêm (VD: 22:00 - 00:30)
+          endDT = new Date(endDT.getTime());
+          endDT.setDate(endDT.getDate() + 1);
+        }
+
+        return {
+          idx,
+          stt: getField(row, ["STT", "stt"]) || String(idx + 1),
+          dateRaw,
+          dateVN,
+          startStr,
+          endStr,
+          timeRange,
+          activity,
+          note,
+          highlight,
+          preparation,
+          startDT,
+          endDT
+        };
+      });
+    }
+
+    /** Định dạng khoảng thời gian còn lại thành chuỗi dễ đọc */
+    function formatRemaining(ms) {
+      const totalSec = Math.max(0, Math.floor(ms / 1000));
+      const days = Math.floor(totalSec / 86400);
+      const hours = Math.floor((totalSec % 86400) / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
+      const pad = (n) => String(n).padStart(2, "0");
+      if (days > 0) {
+        return `${days} ngày ${pad(hours)}:${pad(mins)}:${pad(secs)}`;
+      }
+      return `${pad(hours)}:${pad(mins)}:${pad(secs)}`;
+    }
+
+    /** Cập nhật thẻ trạng thái trực tiếp và đồng hồ đếm ngược trên Banner */
+    function updateLiveStatus() {
+      const labelEl = document.getElementById("liveStatusLabel");
+      const textEl = document.getElementById("liveStatusText");
+      const timerEl = document.getElementById("countdownTimer");
+      if (!labelEl || !textEl || !timerEl) return;
+
+      const timedEvents = getScheduleEvents()
+        .filter((ev) => ev.startDT && ev.endDT)
+        .sort((a, b) => a.startDT - b.startDT);
+
+      if (timedEvents.length === 0) {
+        labelEl.textContent = "Lịch trình khóa tu";
+        textEl.textContent = "";
+        textEl.classList.add("hidden");
+        timerEl.textContent = "--:--:--";
+        return;
+      }
+
+      const now = new Date();
+      const first = timedEvents[0];
+      const last = timedEvents[timedEvents.length - 1];
+
+      if (now < first.startDT) {
+        labelEl.textContent = "Đếm ngược đến giờ khai khóa";
+        textEl.textContent = "";
+        textEl.classList.add("hidden");
+        timerEl.textContent = formatRemaining(first.startDT - now);
+        return;
+      }
+
+      const current = timedEvents.find((ev) => now >= ev.startDT && now < ev.endDT);
+      if (current) {
+        labelEl.textContent = "Đang diễn ra";
+        textEl.textContent = `${current.activity} (${current.timeRange})`;
+        textEl.classList.remove("hidden");
+        timerEl.textContent = formatRemaining(current.endDT - now);
+        return;
+      }
+
+      const next = timedEvents.find((ev) => now < ev.startDT);
+      if (next) {
+        labelEl.textContent = "Hoạt động tiếp theo";
+        textEl.textContent = `${next.activity} (${next.timeRange})`;
+        textEl.classList.remove("hidden");
+        timerEl.textContent = formatRemaining(next.startDT - now);
+        return;
+      }
+
+      if (now >= last.endDT) {
+        labelEl.textContent = "Khóa tu đã hoàn mãn";
+        textEl.textContent = "Hẹn gặp lại các bạn trong những khóa tu tiếp theo";
+        textEl.classList.remove("hidden");
+        timerEl.textContent = "Hoàn mãn";
+      }
+    }
+
+    /**
+     * ============================================================================
+     * PHẦN 7: HIỂN THỊ NỘI DUNG TỪNG TAB (SCHEDULE, RULES, ZALO, MAP, DIRECTIONS)
+     * ============================================================================
+     */
+    function renderCurrentTab() {
+      const container = document.getElementById("sheetContentContainer");
+      if (!container) return;
+
+      const sheet = DEFAULT_SHEETS.find((s) => s.id === appState.activeTabId) || DEFAULT_SHEETS[0];
+
+      // Làm mới hiệu ứng chuyển tab nhẹ nhàng
+      container.classList.remove("animate-fade-up");
+      void container.offsetWidth;
+      container.classList.add("animate-fade-up");
+
+      if (sheet.type === "schedule") {
+        renderScheduleView(container, sheet);
+      } else if (sheet.type === "rules") {
+        renderRulesView(container, sheet);
+      } else if (sheet.type === "zalo") {
+        renderZaloView(container, sheet);
+      } else if (sheet.type === "map") {
+        renderMapView(container);
+      } else if (sheet.type === "directions") {
+        renderDirectionsView(container);
+      } else {
+        renderGenericSheetView(container, sheet);
+      }
+
+      safeCreateIcons();
+    }
+
+    /* ---------------- TAB 1: KHUNG CHƯƠNG TRÌNH ---------------- */
+    function setScheduleDayFilter(dayValue) {
+      appState.scheduleDayFilter = dayValue;
+      renderScheduleView(
+        document.getElementById("sheetContentContainer"),
+        DEFAULT_SHEETS.find((s) => s.id === "schedule")
+      );
+      safeCreateIcons();
+    }
+
+    function setScheduleSearch(val) {
+      appState.scheduleSearch = val;
+      updateScheduleTableOnly();
+    }
+
+    /** Mở popup hiển thị nội dung cần chuẩn bị của hoạt động tương ứng */
+    function openPreparationModal(eventIdx) {
+      const ev = getScheduleEvents().find((item) => item.idx === eventIdx);
+      if (!ev || !ev.preparation) return;
+
+      const modal = document.getElementById("preparationModal");
+      const metaEl = document.getElementById("preparationModalMeta");
+      const activityEl = document.getElementById("preparationModalActivity");
+      const contentEl = document.getElementById("preparationModalContent");
+      if (!modal || !metaEl || !activityEl || !contentEl) return;
+
+      metaEl.textContent = ev.dateVN ? `${ev.timeRange} • Ngày ${ev.dateVN}` : ev.timeRange;
+      activityEl.textContent = ev.activity;
+
+      const lines = ev.preparation
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .filter(Boolean);
+
+      contentEl.innerHTML = lines
+        .map((line) => `<p class="text-sm sm:text-[15px] text-lotus-900 leading-relaxed">${escapeHtml(line)}</p>`)
+        .join("");
+
+      modal.classList.remove("hidden");
+      document.body.classList.add("overflow-hidden");
+      safeCreateIcons();
+    }
+
+    /** Đóng popup nội dung cần chuẩn bị */
+    function closePreparationModal() {
+      const modal = document.getElementById("preparationModal");
+      if (!modal || modal.classList.contains("hidden")) return;
+      modal.classList.add("hidden");
+
+      const mapModal = document.getElementById("mapZoomModal");
+      if (!mapModal || mapModal.classList.contains("hidden")) {
+        document.body.classList.remove("overflow-hidden");
+      }
+    }
+
+    /** Lấy danh sách hoạt động đã áp dụng bộ lọc ngày và từ khóa */
+    function getFilteredScheduleEvents() {
+      const allEvents = getScheduleEvents();
+      const query = normalizeKey(appState.scheduleSearch);
+
+      return allEvents.filter((ev) => {
+        if (appState.scheduleDayFilter !== "ALL" && ev.dateVN !== appState.scheduleDayFilter) {
+          return false;
+        }
+        if (query) {
+          const hay = normalizeKey(`${ev.timeRange} ${ev.activity} ${ev.note} ${ev.dateVN} ${ev.preparation}`);
+          return hay.includes(query);
+        }
+        return true;
+      });
+    }
+
+    function buildScheduleTableHtml(filteredEvents) {
+      const filtered = filteredEvents || getFilteredScheduleEvents();
+      const now = new Date();
+
+      if (filtered.length === 0) {
+        return `
+          <div class="text-center py-10 text-lotus-700 text-sm">
+            Không tìm thấy hoạt động phù hợp với từ khóa bạn nhập.
+          </div>
+        `;
+      }
+
+      // Nhóm các hoạt động theo ngày nhưng giữ nguyên thứ tự gốc
+      const dayGroups = [];
+      filtered.forEach((ev) => {
+        const key = ev.dateVN || "LỊCH TRÌNH";
+        let group = dayGroups.find((g) => g.dateVN === key);
+        if (!group) {
+          group = { dateVN: key, items: [] };
+          dayGroups.push(group);
+        }
+        group.items.push(ev);
+      });
+
+      const bodyRows = dayGroups.map((group) => {
+        const dayHeader = `
+          <tr class="bg-lotus-100 text-lotus-900">
+            <td colspan="3" class="px-3 sm:px-4 py-2.5 font-bold uppercase tracking-wide text-left sm:pl-[25%]">
+              NGÀY ${escapeHtml(group.dateVN)}
+            </td>
+          </tr>
+        `;
+
+        const itemRows = group.items.map((ev, rowIdx) => {
+          const isOngoing = ev.startDT && ev.endDT && now >= ev.startDT && now < ev.endDT;
+          const rowBg = isOngoing
+            ? "bg-sage-50"
+            : rowIdx % 2 === 1
+              ? "bg-lotus-50/40"
+              : "bg-white";
+          const activityClass = ev.highlight ? "font-bold text-lotus-900" : "font-normal text-lotus-900";
+          const ongoingDot = isOngoing
+            ? `<span class="inline-block w-2 h-2 rounded-full bg-sage-600 mr-1.5 align-middle animate-pulse" title="Đang diễn ra"></span>`
+            : "";
+
+          // Nút dấu sao nhỏ (dùng SVG inline để luôn hiển thị tức thì cả khi lọc/tìm kiếm)
+          const prepStarBtn = ev.preparation
+            ? `<button type="button" onclick="openPreparationModal(${ev.idx})"
+                title="Xem nội dung cần chuẩn bị"
+                aria-label="Xem nội dung cần chuẩn bị cho ${escapeHtml(ev.activity)}"
+                class="inline-flex items-center justify-center align-middle ml-1 -my-1 p-1 rounded-full text-amber-500 hover:text-amber-600 hover:bg-amber-50 focus:outline-none focus:ring-2 focus:ring-amber-400/50 transition cursor-pointer">
+                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2l2.92 6.26L21.5 9.27l-4.75 4.63 1.12 6.53L12 17.27 6.13 20.43l1.12-6.53L2.5 9.27l6.58-1.01L12 2z" />
+                </svg>
+              </button>`
+            : "";
+
+          return `
+            <tr class="${rowBg} transition-colors">
+              <td class="px-2.5 sm:px-4 py-2.5 text-center align-middle whitespace-nowrap text-xs sm:text-[15px] text-lotus-900">
+                ${escapeHtml(ev.timeRange)}
+              </td>
+              <td class="px-3 sm:px-4 py-2.5 align-middle text-xs sm:text-[15px] leading-relaxed ${activityClass}">
+                ${ongoingDot}<span>${escapeHtml(ev.activity)}</span>${prepStarBtn}
+              </td>
+              <td class="px-2.5 sm:px-4 py-2.5 align-middle text-xs sm:text-[15px] leading-relaxed text-lotus-800">
+                ${escapeHtml(ev.note)}
+              </td>
+            </tr>
+          `;
+        }).join("");
+
+        return dayHeader + itemRows;
+      }).join("");
+
+      return `
+        <table class="formal-schedule-table font-serif text-xs sm:text-[15px]">
+          <thead>
+            <tr class="bg-sage-100 text-sage-900">
+              <th class="px-2 sm:px-4 py-2.5 text-center font-bold w-[29%] sm:w-[24%]">Khung giờ</th>
+              <th class="px-3 sm:px-4 py-2.5 text-center font-bold w-[45%] sm:w-[50%]">Tên hoạt động</th>
+              <th class="px-2 sm:px-4 py-2.5 text-center font-bold w-[26%] sm:w-[26%]">Ghi chú</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${bodyRows}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function updateScheduleTableOnly() {
+      const filtered = getFilteredScheduleEvents();
+      const wrapper = document.getElementById("scheduleTableWrapper");
+      if (wrapper) {
+        wrapper.innerHTML = buildScheduleTableHtml(filtered);
+      }
+      const hintEl = document.getElementById("schedulePrepHint");
+      if (hintEl) {
+        const hasPrep = filtered.some((ev) => Boolean(ev.preparation));
+        hintEl.classList.toggle("hidden", !hasPrep);
+      }
+    }
+
+    function renderScheduleView(container, sheet) {
+      if (!container) return;
+      const allEvents = getScheduleEvents();
+      const filteredEvents = getFilteredScheduleEvents();
+      const hasPrep = filteredEvents.some((ev) => Boolean(ev.preparation));
+      const uniqueDays = [];
+      allEvents.forEach((ev) => {
+        if (ev.dateVN && !uniqueDays.includes(ev.dateVN)) {
+          uniqueDays.push(ev.dateVN);
+        }
+      });
+
+      const dayButtonsHtml = [
+        `<button type="button" onclick="setScheduleDayFilter('ALL')"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition ${
+            appState.scheduleDayFilter === "ALL"
+              ? "bg-sage-700 text-white border-sage-700 shadow-sm"
+              : "bg-white text-lotus-800 border-lotus-200 hover:bg-lotus-100"
+          }">
+          Tất cả các ngày
+        </button>`,
+        ...uniqueDays.map((day) => {
+          const isActive = appState.scheduleDayFilter === day;
+          const btnStyle = isActive
+            ? "bg-sage-700 text-white border-sage-700 shadow-sm"
+            : "bg-lotus-100 text-lotus-900 border-lotus-300/80 hover:bg-lotus-200/70";
+          return `
+            <button type="button" onclick="setScheduleDayFilter('${escapeHtml(day)}')"
+              class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition ${btnStyle}">
+              Ngày ${escapeHtml(day)}
+            </button>
+          `;
+        })
+      ].join("");
+
+      container.innerHTML = `
+        <div class="space-y-4 sm:space-y-5">
+          <!-- Thanh lọc theo ngày & tìm kiếm -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              ${dayButtonsHtml}
+            </div>
+            <div class="relative w-full sm:w-72">
+              <i data-lucide="search" class="w-4 h-4 text-lotus-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              <input type="text" value="${escapeHtml(appState.scheduleSearch)}"
+                oninput="setScheduleSearch(this.value)"
+                placeholder="Tìm hoạt động, khung giờ..."
+                class="w-full pl-9 pr-3.5 py-2 rounded-xl bg-white border border-lotus-200 text-xs sm:text-sm text-lotus-900 placeholder:text-lotus-400 focus:outline-none focus:ring-2 focus:ring-sage-500/30 focus:border-sage-500 transition" />
+            </div>
+          </div>
+
+          <!-- Bảng khung chương trình trang trọng 3 cột -->
+          <div class="bg-white rounded-2xl border border-lotus-200/90 shadow-sm px-3 py-5 sm:px-7 sm:py-8 md:px-10 md:py-9">
+            <div class="text-center mb-5 sm:mb-6">
+              <h2 class="font-serif text-lg sm:text-xl md:text-2xl font-bold text-lotus-900 uppercase tracking-wide">
+                CHƯƠNG TRÌNH KHÓA TU
+              </h2>
+              <p class="font-serif text-sm sm:text-lg md:text-xl font-bold text-lotus-800 mt-1">
+                “CÙNG CHÁNH TÂM 1 NGÀY 1 ĐÊM AN LẠC”
+              </p>
+            </div>
+
+            <div id="scheduleTableWrapper" class="w-full overflow-x-auto">
+              ${buildScheduleTableHtml(filteredEvents)}
+            </div>
+
+            <p id="schedulePrepHint" class="${hasPrep ? "" : "hidden"} mt-3.5 text-center font-sans text-xs sm:text-[13px] text-lotus-700 flex items-center justify-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-amber-500 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2l2.92 6.26L21.5 9.27l-4.75 4.63 1.12 6.53L12 17.27 6.13 20.43l1.12-6.53L2.5 9.27l6.58-1.01L12 2z" />
+              </svg>
+              <span>Nhấn vào dấu sao bên cạnh hoạt động để xem nội dung cần chuẩn bị</span>
+            </p>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ---------------- TAB 2: NỘI QUY KHÓA TU ---------------- */
+    /** Bật/tắt chế độ chữ lớn giúp khóa sinh đọc dễ hơn trên điện thoại */
+    function toggleRulesFontSize() {
+      appState.rulesLargeText = !appState.rulesLargeText;
+      renderRulesView(
+        document.getElementById("sheetContentContainer"),
+        DEFAULT_SHEETS.find((s) => s.id === "rules")
+      );
+      safeCreateIcons();
+    }
+
+    /** Nhấn đậm nhẹ các cụm từ khóa quan trọng (sau khi tách & escape an toàn, không làm đổi nội dung gốc) */
+    function emphasizeRuleText(rawText) {
+      const phraseRegex = /(tuyệt đối(?:\s+không(?:\s+được)?)?|không\s+tự\s+ý\s+rời\s+khỏi|không\s+được(?:\s+(?:ra\s+khỏi|rời\s+khỏi|ngồi\s+riêng|qua\s+lại|cười\s+đùa|tự\s+ý))?|không\s+sử\s+dụng|không\s+hút\s+thuốc|không\s+lớn\s+tiếng|không\s+xả\s+rác|không\s+ăn\s+ngủ\s+phi\s+thời|giữ\s+im\s+lặng|nghiêm\s+cấm|đánh\s+nhau|vi\s+phạm\s+nội\s+quy|tham\s+gia\s+đầy\s+đủ(?:\s+và\s+trọn\s+vẹn)?|trang\s+nghiêm)/gi;
+      const highlightClass = "font-bold text-amber-900";
+
+      const highlightSegment = (segment) => {
+        let html = "";
+        let lastIdx = 0;
+        let match;
+        phraseRegex.lastIndex = 0;
+        while ((match = phraseRegex.exec(segment)) !== null) {
+          html += escapeHtml(segment.slice(lastIdx, match.index));
+          html += `<strong class="${highlightClass}">${escapeHtml(match[0])}</strong>`;
+          lastIdx = phraseRegex.lastIndex;
+        }
+        html += escapeHtml(segment.slice(lastIdx));
+        return html;
+      };
+
+      return String(rawText || "")
+        .split(/\r?\n/)
+        .map((line) => {
+          const colonMatch = line.match(/^([^:\n]{2,32}):(\s+)(.+)$/);
+          if (colonMatch && !/https?$/i.test(colonMatch[1].trim())) {
+            return `<strong class="font-bold text-lotus-900">${escapeHtml(colonMatch[1])}:</strong>${escapeHtml(colonMatch[2])}${highlightSegment(colonMatch[3])}`;
+          }
+          return highlightSegment(line);
+        })
+        .join("\n");
+    }
+
+    /** Hiển thị toàn bộ các điều nội quy với mức độ nổi bật đồng đều như nhau (không dùng checkbox) */
+    function renderRulesView(container, sheet) {
+      if (!container) return;
+      const rows = (sheet && appState.sheetData[sheet.sheetName]) || FALLBACK_DATA.NOI_QUY || [];
+
+      // Chuẩn hóa danh sách điều nội quy từ Google Sheet (hỗ trợ linh hoạt nhiều tên cột)
+      const parsedRules = rows.map((row, idx) => {
+        const rawStt = getField(row, ["STT", "stt", "Điều", "Dieu", "Số", "So"]) || String(idx + 1);
+        const cleanStt = rawStt.replace(/^điều\s*/i, "").replace(/\.$/, "").trim() || String(idx + 1);
+        const title = getField(row, ["Tiêu đề", "Tieu de", "Mục", "Muc", "Title"]);
+        const category = getField(row, ["Nhóm", "Nhom", "Phân loại", "Phan loai", "Danh mục", "Danh muc"]);
+        const content = getField(row, ["Nội dung", "Noi dung", "Quy định", "Quy dinh", "Mô tả", "Mo ta", "Chi tiết", "Chi tiet"]);
+        const note = getField(row, ["Ghi chú", "Ghi chu", "Lưu ý", "Note"]);
+
+        const fallbackContent = !content
+          ? Object.entries(row)
+              .filter(([k, v]) => {
+                const norm = normalizeKey(k);
+                return String(v || "").trim() !== "" && !["stt", "dieu", "so", "tieude", "muc", "title", "nhom", "phanloai", "danhmuc", "ghichu", "luuy", "note", "quantrong", "noibat", "batbuoc", "important", "highlight"].includes(norm);
+              })
+              .map(([, v]) => String(v).trim())
+              .join(" — ")
+          : "";
+
+        const displayContent = content || fallbackContent;
+        if (!title && !displayContent) return null;
+
+        return { cleanStt, title, category, displayContent, note };
+      }).filter(Boolean);
+
+      const textSizeClass = appState.rulesLargeText
+        ? "text-[17px] sm:text-[18px] leading-[1.7]"
+        : "text-[15px] sm:text-base leading-[1.65]";
+
+      const rulesHtml = parsedRules.map((rule) => `
+        <article class="flex flex-col gap-3 p-4 sm:p-5 rounded-2xl border shadow-sm transition bg-amber-50/55 border-amber-200/90 border-l-[5px] border-l-amber-600 hover:bg-amber-50/90">
+          <!-- Dòng đầu thẻ: Nhãn Điều đồng nhất nổi bật cho tất cả các điều -->
+          <div class="flex flex-wrap items-center gap-2 min-w-0">
+            <span class="inline-flex items-center px-3 py-1 rounded-lg text-xs sm:text-[13px] font-bold tracking-wide uppercase bg-amber-600 text-white shadow-sm">
+              Điều ${escapeHtml(rule.cleanStt)}
+            </span>
+            ${rule.category ? `<span class="text-[11px] sm:text-xs font-medium text-amber-900 bg-amber-100/80 border border-amber-200/80 px-2.5 py-0.5 rounded-lg truncate">${escapeHtml(rule.category)}</span>` : ""}
+          </div>
+
+          <!-- Nội dung điều nội quy trải rộng trọn chiều ngang thẻ để dễ đọc trên điện thoại -->
+          <div class="space-y-1.5 flex-1">
+            ${rule.title ? `<h3 class="font-serif text-base sm:text-lg font-bold text-lotus-900 leading-snug">${escapeHtml(rule.title)}</h3>` : ""}
+            ${rule.displayContent ? `<p class="${textSizeClass} text-[#221F1A] font-medium whitespace-pre-line">${emphasizeRuleText(rule.displayContent)}</p>` : ""}
+            ${rule.note ? `
+              <p class="inline-flex items-start gap-1.5 text-xs sm:text-sm font-medium text-sage-900 bg-white/80 border border-amber-200/80 rounded-xl px-3 py-1.5 mt-1">
+                <i data-lucide="info" class="w-4 h-4 text-amber-700 mt-0.5 shrink-0"></i>
+                <span>${escapeHtml(rule.note)}</span>
+              </p>
+            ` : ""}
+          </div>
+        </article>
+      `).join("");
+
+      container.innerHTML = `
+        <div class="space-y-4 sm:space-y-5">
+          <!-- Tiêu đề tab Nội quy khóa tu nổi bật + nút chỉnh cỡ chữ -->
+          <div class="bg-gradient-to-r from-sage-50 via-white to-lotus-50 rounded-2xl border border-sage-200/90 border-t-4 border-t-sage-700 shadow-sm p-5 sm:p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex items-start sm:items-center gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-sage-700 text-white shadow-sm flex items-center justify-center shrink-0">
+                  <i data-lucide="scroll-text" class="w-6 h-6"></i>
+                </div>
+                <div class="space-y-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h2 class="font-serif text-xl sm:text-2xl font-bold text-lotus-900 uppercase tracking-wide">Nội Quy Khóa Tu</h2>
+                    ${parsedRules.length > 0 ? `
+                      <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-100 border border-amber-300/80 text-amber-900 text-xs font-bold">
+                        <i data-lucide="alert-circle" class="w-3.5 h-3.5 shrink-0"></i>
+                        <span>Tất cả ${parsedRules.length} điều đều quan trọng</span>
+                      </span>
+                    ` : ""}
+                  </div>
+                  <p class="text-xs sm:text-sm text-lotus-700">Cùng giữ gìn nếp sống chánh niệm, thanh tịnh và hòa ái trong suốt khóa tu</p>
+                </div>
+              </div>
+
+              <button type="button" onclick="toggleRulesFontSize()"
+                aria-pressed="${appState.rulesLargeText ? "true" : "false"}"
+                class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border self-start sm:self-center shrink-0 transition ${
+                  appState.rulesLargeText
+                    ? "bg-sage-700 text-white border-sage-700 shadow-sm"
+                    : "bg-white text-lotus-900 border-lotus-200 hover:bg-lotus-100"
+                }">
+                <i data-lucide="type" class="w-4 h-4"></i>
+                <span>${appState.rulesLargeText ? "Chữ vừa" : "Chữ lớn"}</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Lưới thẻ nội quy (1 cột trên điện thoại, 2 cột trên máy tính cho dễ quét mắt) -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4 items-stretch">
+            ${rulesHtml || `<div class="md:col-span-2 bg-white rounded-2xl border border-lotus-200 p-8 text-center text-lotus-600 text-sm">Nội quy khóa tu đang được cập nhật.</div>`}
+          </div>
+
+          <!-- Lời nhắn gửi khóa sinh nổi bật (không dùng checkbox) -->
+          <div class="bg-gradient-to-r from-sage-100/90 via-sage-50 to-lotus-100/80 rounded-2xl border border-sage-300/80 border-l-[5px] border-l-sage-700 p-4 sm:p-5 flex items-start gap-3.5 shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-white border border-sage-200 text-sage-700 flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+              <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+            </div>
+            <p class="font-serif italic font-semibold text-[15px] sm:text-base text-sage-900 leading-relaxed">
+              Các bạn mình đọc kỹ và hoan hỷ thực tập theo Nội quy của khóa tu “Cùng Chánh Tâm Một Ngày Một Đêm An Lạc” nhé!
+            </p>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ---------------- TAB 3: NHÓM ZALO ---------------- */
+    function copyZaloLinkByIndex(idx) {
+      const sheet = DEFAULT_SHEETS.find((s) => s.id === "zalo");
+      const rows = (sheet && appState.sheetData[sheet.sheetName]) || FALLBACK_DATA.ZALO_GROUP || [];
+      const row = rows[idx];
+      if (!row) return;
+      const link = getField(row, ["Link", "Đường dẫn", "Duong dan", "URL", "Zalo Link", "Link Zalo"]);
+      if (link) {
+        copyText(link, "Đã sao chép đường dẫn nhóm Zalo!");
+      }
+    }
+
+    function renderZaloView(container, sheet) {
+      if (!container) return;
+      const rows = appState.sheetData[sheet.sheetName] || FALLBACK_DATA.ZALO_GROUP || [];
+
+      const cardsHtml = rows.map((row, idx) => {
+        const name = getField(row, ["Tên nhóm", "Ten nhom", "Nhóm", "Nhom", "Group", "Tiêu đề"]) || `Nhóm Zalo ${idx + 1}`;
+        const desc = getField(row, ["Mô tả", "Mo ta", "Nội dung", "Noi dung", "Hướng dẫn"]);
+        const note = getField(row, ["Ghi chú", "Ghi chu", "Lưu ý", "Note"]);
+        const rawLink = getField(row, ["Link", "Đường dẫn", "Duong dan", "URL", "Zalo Link", "Link Zalo"]);
+        const hasValidLink = /^https?:\/\//i.test(rawLink);
+
+        return `
+          <div class="bg-white rounded-2xl border border-lotus-200/90 shadow-sm p-5 flex flex-col justify-between gap-4 hover:border-sky-300 transition">
+            <div class="space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="w-10 h-10 rounded-xl bg-sky-50 border border-sky-200 text-sky-700 flex items-center justify-center shrink-0">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                  </div>
+                  <h3 class="font-semibold text-base text-lotus-900 leading-snug">${escapeHtml(name)}</h3>
+                </div>
+              </div>
+              ${desc ? `<p class="text-xs sm:text-sm text-lotus-700 leading-relaxed">${escapeHtml(desc)}</p>` : ""}
+              ${note ? `<p class="inline-flex items-center gap-1 text-xs font-medium text-sage-800 bg-sage-50 border border-sage-200 px-2.5 py-1 rounded-lg">${escapeHtml(note)}</p>` : ""}
+            </div>
+
+            ${hasValidLink ? `
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                <a href="${escapeHtml(rawLink)}" target="_blank" rel="noopener noreferrer"
+                  class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-semibold transition">
+                  <i data-lucide="external-link" class="w-4 h-4"></i>
+                  <span>Tham gia nhóm</span>
+                </a>
+                <button type="button" onclick="copyZaloLinkByIndex(${idx})"
+                  class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-lotus-100 hover:bg-lotus-200 text-lotus-900 text-xs sm:text-sm font-semibold transition"
+                  title="Sao chép link nhóm">
+                  <i data-lucide="copy" class="w-4 h-4"></i>
+                  <span>Copy</span>
+                </button>
+              </div>
+            ` : `
+              <div class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-lotus-50 border border-lotus-200 text-lotus-600 text-xs font-medium">
+                <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+                <span>BTC đang cập nhật đường dẫn</span>
+              </div>
+            `}
+          </div>
+        `;
+      }).join("");
+
+      container.innerHTML = `
+        <div class="space-y-4 sm:space-y-5">
+          <div class="bg-white rounded-2xl border border-lotus-200/90 shadow-sm p-5 sm:p-6">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-sky-50 border border-sky-200 text-sky-700 flex items-center justify-center shrink-0">
+                <i data-lucide="users" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h2 class="font-serif text-xl sm:text-2xl font-bold text-lotus-900">Các Nhóm Zalo Khóa Tu</h2>
+                <p class="text-xs sm:text-sm text-lotus-600">Tham gia nhóm chung và nhóm sinh hoạt để nhận thông báo mới nhất từ BTC</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            ${cardsHtml || `<div class="sm:col-span-2 bg-white rounded-2xl border border-lotus-200 p-8 text-center text-lotus-600 text-sm">Danh sách nhóm Zalo đang được cập nhật.</div>`}
+          </div>
+        </div>
+      `;
+    }
+
+    /* ---------------- TAB 4: SƠ ĐỒ CHÙA ---------------- */
+    let activeZoomBlobUrl = null;
+
+    function handleMapImageError() {
+      appState.mapImageFailed = true;
+      if (appState.activeTabId === "map") {
+        renderMapView(document.getElementById("sheetContentContainer"));
+        safeCreateIcons();
+      }
+    }
+
+    function openMapZoomModal() {
+      const modal = document.getElementById("mapZoomModal");
+      const img = document.getElementById("mapZoomImg");
+      if (!modal || !img) return;
+
+      if (activeZoomBlobUrl) {
+        URL.revokeObjectURL(activeZoomBlobUrl);
+        activeZoomBlobUrl = null;
+      }
+
+      if (!appState.mapImageFailed) {
+        img.src = TEMPLE_MAP_IMAGE_URL;
+      } else {
+        const svgStr = buildRealisticTempleSvg();
+        const blob = new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" });
+        activeZoomBlobUrl = URL.createObjectURL(blob);
+        img.src = activeZoomBlobUrl;
+      }
+
+      modal.classList.remove("hidden");
+      document.body.classList.add("overflow-hidden");
+      safeCreateIcons();
+    }
+
+    function closeMapZoomModal() {
+      const modal = document.getElementById("mapZoomModal");
+      if (!modal) return;
+      modal.classList.add("hidden");
+      document.body.classList.remove("overflow-hidden");
+      if (activeZoomBlobUrl) {
+        URL.revokeObjectURL(activeZoomBlobUrl);
+        activeZoomBlobUrl = null;
+      }
+    }
+
+    function setMapSearch(val) {
+      appState.mapSearch = val;
+      const grid = document.getElementById("mapLocationsGrid");
+      if (grid) {
+        grid.innerHTML = buildMapLocationsGridHtml();
+      }
+    }
+
+    /** Tạo sơ đồ SVG góc nhìn trên cao giống ảnh gốc (dự phòng khi chưa có file ảnh Flycam) */
+    function buildRealisticTempleSvg() {
+      const pinColors = {
+        blue: "#1A82C4",
+        amber: "#E39B38",
+        green: "#176335"
+      };
+
+      const pinsMarkup = TEMPLE_LOCATIONS.map((loc) => {
+        const fill = pinColors[loc.group] || "#1A82C4";
+        const fontSize = loc.code.length > 2 ? 15 : 21;
+        return `
+          <g transform="translate(${loc.x}, ${loc.y})">
+            <circle r="24" fill="${fill}" stroke="#FFFFFF" stroke-width="3" filter="url(#pinShadow)" />
+            <text y="${fontSize * 0.36}" text-anchor="middle" fill="#FFFFFF" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="${fontSize}" font-weight="700">${escapeHtml(loc.code)}</text>
+          </g>
+        `;
+      }).join("");
+
+      return `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" class="w-full h-auto block select-none">
+          <defs>
+            <linearGradient id="riverGrad" x1="0" y1="0" x2="1" y2="0.4">
+              <stop offset="0%" stop-color="#1E312B" />
+              <stop offset="55%" stop-color="#3C5440" />
+              <stop offset="100%" stop-color="#5B704C" />
+            </linearGradient>
+            <linearGradient id="roofWarm" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#F29E79" />
+              <stop offset="55%" stop-color="#DD7A52" />
+              <stop offset="100%" stop-color="#B95838" />
+            </linearGradient>
+            <linearGradient id="roofDark" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#9A5342" />
+              <stop offset="100%" stop-color="#6D342B" />
+            </linearGradient>
+            <linearGradient id="roofRed" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#CC5548" />
+              <stop offset="100%" stop-color="#8F342F" />
+            </linearGradient>
+            <linearGradient id="courtyardSun" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#E7CFC8" />
+              <stop offset="60%" stop-color="#EDD4CD" />
+              <stop offset="100%" stop-color="#D4BEB8" />
+            </linearGradient>
+            <linearGradient id="riceGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#7BB534" />
+              <stop offset="100%" stop-color="#4F8A24" />
+            </linearGradient>
+            <pattern id="gridTiles" width="16" height="16" patternUnits="userSpaceOnUse">
+              <rect width="16" height="16" fill="#46534C" />
+              <rect x="1" y="1" width="14" height="14" fill="#7D8882" opacity="0.55" />
+            </pattern>
+            <pattern id="tileLines" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-5)">
+              <line x1="0" y1="0" x2="0" y2="6" stroke="#7A2D1E" stroke-width="0.9" opacity="0.22" />
+            </pattern>
+            <pattern id="riceRows" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(75)">
+              <line x1="0" y1="0" x2="10" y2="0" stroke="#9DD156" stroke-width="2" opacity="0.45" />
+            </pattern>
+            <filter id="bldgShadow" x="-15%" y="-15%" width="140%" height="140%">
+              <feDropShadow dx="7" dy="10" stdDeviation="6" flood-color="#1E251F" flood-opacity="0.42" />
+            </filter>
+            <filter id="treeShadow" x="-20%" y="-20%" width="150%" height="150%">
+              <feDropShadow dx="6" dy="8" stdDeviation="5" flood-color="#132110" flood-opacity="0.45" />
+            </filter>
+            <filter id="pinShadow" x="-30%" y="-30%" width="160%" height="160%">
+              <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000000" flood-opacity="0.4" />
+            </filter>
+            <clipPath id="mapClip">
+              <rect x="0" y="0" width="985" height="720" />
+            </clipPath>
+          </defs>
+
+          <!-- Nền trắng tổng thể -->
+          <rect width="1200" height="720" fill="#FFFFFF" />
+
+          <!-- Vùng bản đồ chụp từ trên cao -->
+          <g clip-path="url(#mapClip)">
+            <!-- Nền cây cỏ xanh tổng thể -->
+            <rect width="985" height="720" fill="#2E4D22" />
+
+            <!-- Dòng sông phía trên -->
+            <polygon points="330,0 790,0 740,86 385,78" fill="url(#riverGrad)" />
+            <path d="M370,12 Q520,28 690,8" stroke="#859668" stroke-width="2" fill="none" opacity="0.35" />
+
+            <!-- Ruộng lúa góc dưới bên phải -->
+            <polygon points="880,720 985,490 985,720" fill="url(#riceGrad)" />
+            <polygon points="880,720 985,490 985,720" fill="url(#riceRows)" />
+
+            <!-- Đất sân chính và lối vào -->
+            <path d="M210,200 L440,190 L800,120 L890,460 L790,720 L480,720 L210,590 Z" fill="#6E786E" />
+            <polygon points="410,490 660,360 830,520 790,720 490,720 380,610" fill="url(#courtyardSun)" />
+            <polygon points="180,295 430,290 420,590 190,590" fill="url(#gridTiles)" />
+
+            <!-- Sân cầu lông cạnh Chánh Điện -->
+            <g transform="translate(650,355) rotate(-22)">
+              <rect x="0" y="0" width="155" height="92" fill="#7D626E" stroke="#CBB7BE" stroke-width="1.5" opacity="0.88" />
+              <line x1="77.5" y1="0" x2="77.5" y2="92" stroke="#EDE0E4" stroke-width="1.4" opacity="0.7" />
+              <rect x="10" y="10" width="135" height="72" fill="none" stroke="#EDE0E4" stroke-width="1.2" opacity="0.6" />
+            </g>
+
+            <!-- Sân cầu lông phía dưới cổng -->
+            <g transform="translate(680,550) rotate(-18)">
+              <rect x="0" y="0" width="115" height="76" fill="#E3D4D8" stroke="#FFFFFF" stroke-width="1.2" opacity="0.7" />
+              <line x1="57.5" y1="0" x2="57.5" y2="76" stroke="#FFFFFF" stroke-width="1.2" opacity="0.8" />
+            </g>
+
+            <!-- Tiểu cảnh Hồ Tâm (7) -->
+            <g transform="translate(262,388)">
+              <rect x="0" y="0" width="96" height="162" rx="14" fill="#30482A" stroke="#C9CEBF" stroke-width="3" />
+              <path d="M18,24 C45,10 80,20 76,55 C72,82 40,78 24,102 C12,120 26,148 56,146 C82,144 86,110 74,90 C60,68 82,42 78,24" fill="#203125" stroke="#B6BFA9" stroke-width="2" />
+              <ellipse cx="48" cy="52" rx="15" ry="12" fill="#46722E" />
+              <ellipse cx="52" cy="116" rx="18" ry="14" fill="#355C26" />
+              <circle cx="38" cy="50" r="6" fill="#89B846" />
+              <circle cx="62" cy="112" r="5" fill="#77A33A" />
+            </g>
+
+            <!-- Các dãy mái ngói kiến trúc (đổ bóng) -->
+            <!-- Dãy nhà 8 lớn phía Tây -->
+            <g filter="url(#bldgShadow)">
+              <!-- Cánh trên nhà 8 -->
+              <polygon points="15,248 265,244 268,308 18,312" fill="url(#roofWarm)" stroke="#F5EFE6" stroke-width="2" />
+              <polygon points="15,248 265,244 268,308 18,312" fill="url(#tileLines)" />
+              <line x1="15" y1="278" x2="266" y2="275" stroke="#F8F1E7" stroke-width="4" />
+              <line x1="115" y1="246" x2="118" y2="310" stroke="#F8F1E7" stroke-width="3.5" />
+              <line x1="210" y1="245" x2="213" y2="309" stroke="#F8F1E7" stroke-width="3.5" />
+              <!-- Thân dọc nhà 8 -->
+              <polygon points="28,312 192,310 218,592 64,606" fill="url(#roofWarm)" stroke="#F5EFE6" stroke-width="2" />
+              <polygon points="28,312 192,310 218,592 64,606" fill="url(#tileLines)" />
+              <polygon points="28,312 110,311 132,598 64,606" fill="#804032" opacity="0.24" />
+              <line x1="110" y1="311" x2="140" y2="599" stroke="#F8F1E7" stroke-width="4.5" />
+              <!-- Đầu mái nam nhà 8 -->
+              <polygon points="58,566 196,554 202,608 66,620" fill="url(#roofWarm)" stroke="#F5EFE6" stroke-width="2" />
+              <line x1="62" y1="590" x2="198" y2="578" stroke="#F8F1E7" stroke-width="3.5" />
+            </g>
+
+            <!-- Cầu bưởi (9) -->
+            <g filter="url(#bldgShadow)">
+              <polygon points="274,250 388,248 395,298 280,300" fill="url(#roofWarm)" stroke="#F5EFE6" stroke-width="2" />
+              <line x1="276" y1="274" x2="392" y2="273" stroke="#F8F1E7" stroke-width="3.5" />
+            </g>
+
+            <!-- Dãy nhà 6 (Văn Phòng & Tịnh Quang) -->
+            <g filter="url(#bldgShadow)">
+              <polygon points="392,235 458,200 572,402 488,452" fill="url(#roofDark)" stroke="#F5EFE6" stroke-width="2" />
+              <polygon points="392,235 458,200 572,402 488,452" fill="url(#tileLines)" />
+              <polygon points="424,218 458,200 572,402 530,427" fill="#C47456" opacity="0.55" />
+              <line x1="425" y1="217" x2="531" y2="426" stroke="#F5EFE6" stroke-width="4" />
+            </g>
+
+            <!-- Nhà phụ nhỏ cạnh sân -->
+            <g filter="url(#bldgShadow)">
+              <polygon points="370,446 438,408 482,482 412,522" fill="url(#roofDark)" stroke="#F5EFE6" stroke-width="1.5" />
+              <line x1="404" y1="427" x2="447" y2="502" stroke="#F5EFE6" stroke-width="2.5" />
+            </g>
+
+            <!-- Khu 4 (Điện thánh) -->
+            <g filter="url(#bldgShadow)">
+              <polygon points="480,238 602,184 662,286 534,344" fill="url(#roofDark)" stroke="#F5EFE6" stroke-width="2" />
+              <line x1="540" y1="211" x2="598" y2="315" stroke="#F5EFE6" stroke-width="3.5" />
+            </g>
+
+            <!-- Khu mái tôn phụ & hành lang nối -->
+            <polygon points="620,178 756,144 776,222 642,256" fill="#7D8D8B" opacity="0.88" stroke="#DCE2DF" stroke-width="1.5" />
+
+            <!-- Khu 11 & 12 (Bếp, Đoàn quán, Lớp học Anh văn) -->
+            <g filter="url(#bldgShadow)">
+              <!-- Nhà ngang nối -->
+              <polygon points="648,258 758,212 798,308 690,356" fill="url(#roofDark)" stroke="#F5EFE6" stroke-width="1.8" />
+              <line x1="704" y1="235" x2="744" y2="332" stroke="#F5EFE6" stroke-width="3" />
+              <!-- Khu 11 -->
+              <polygon points="754,200 882,158 920,256 792,298" fill="url(#roofDark)" stroke="#F5EFE6" stroke-width="2" />
+              <line x1="772" y1="250" x2="900" y2="206" stroke="#F5EFE6" stroke-width="3.5" />
+              <!-- Khu 12 -->
+              <polygon points="846,308 938,278 966,368 876,404" fill="url(#roofDark)" stroke="#F5EFE6" stroke-width="2" />
+              <line x1="892" y1="292" x2="921" y2="386" stroke="#F5EFE6" stroke-width="3" />
+            </g>
+
+            <!-- Chánh Điện & Hậu tổ (2 - 3) + Bậc thềm bán nguyệt -->
+            <g filter="url(#bldgShadow)">
+              <!-- Bậc thềm bán nguyệt phía trước Chánh Điện -->
+              <path d="M636,522 A58,42 0 0,1 748,478" fill="none" stroke="#B66B4F" stroke-width="10" />
+              <path d="M645,532 A66,46 0 0,1 756,486" fill="none" stroke="#E8CFC4" stroke-width="5" />
+              <!-- Tầng mái lớn Chánh Điện -->
+              <polygon points="556,422 698,354 770,478 628,546" fill="url(#roofRed)" stroke="#F8EFE6" stroke-width="2.5" />
+              <polygon points="556,422 698,354 770,478 628,546" fill="url(#tileLines)" />
+              <!-- Tầng mái trên Hậu tổ -->
+              <polygon points="590,418 686,374 726,442 630,486" fill="#B8493D" stroke="#F8EFE6" stroke-width="2.2" />
+              <line x1="590" y1="418" x2="686" y2="374" stroke="#F8EFE6" stroke-width="3" />
+              <line x1="638" y1="396" x2="678" y2="464" stroke="#F8EFE6" stroke-width="3.2" />
+              <line x1="628" y1="546" x2="770" y2="478" stroke="#F8EFE6" stroke-width="2.5" />
+            </g>
+
+            <!-- Lầu nhỏ gần Rạp Văn Phòng (5) -->
+            <g filter="url(#bldgShadow)">
+              <polygon points="578,518 624,504 638,554 592,568" fill="url(#roofDark)" stroke="#F0E3D7" stroke-width="1.5" />
+            </g>
+
+            <!-- Cổng chùa Tam Quan (1) -->
+            <g filter="url(#bldgShadow)">
+              <polygon points="732,646 842,598 854,626 744,676" fill="#B45746" stroke="#F8EFE6" stroke-width="1.8" />
+              <line x1="738" y1="660" x2="848" y2="612" stroke="#F8EFE6" stroke-width="2.5" />
+            </g>
+
+            <!-- Tán cây xanh đa tầng rải khắp khuôn viên -->
+            <g filter="url(#treeShadow)">
+              <!-- Hàng cây phía Bắc & Bến tre (10) -->
+              <circle cx="85" cy="145" r="78" fill="#467A28" />
+              <circle cx="170" cy="128" r="66" fill="#639A30" />
+              <circle cx="255" cy="140" r="68" fill="#7FB53B" />
+              <circle cx="340" cy="130" r="56" fill="#50862B" />
+              <circle cx="135" cy="175" r="52" fill="#8CC244" />
+              <circle cx="220" cy="195" r="46" fill="#609631" />
+              <circle cx="310" cy="186" r="42" fill="#90C647" />
+              <!-- Cây giữa sân nội viện -->
+              <circle cx="645" cy="306" r="54" fill="#3D7223" />
+              <circle cx="655" cy="296" r="38" fill="#66A332" />
+              <circle cx="635" cy="290" r="26" fill="#86C042" />
+              <!-- Cây phía Đông -->
+              <circle cx="942" cy="130" r="54" fill="#356620" />
+              <circle cx="965" cy="220" r="52" fill="#4F8429" />
+              <circle cx="950" cy="435" r="58" fill="#609832" />
+              <circle cx="890" cy="495" r="62" fill="#467B27" />
+              <circle cx="850" cy="560" r="44" fill="#75AD37" />
+              <!-- Cây phía Nam & quanh Hồ Tâm -->
+              <circle cx="465" cy="555" r="42" fill="#4E832A" />
+              <circle cx="525" cy="575" r="38" fill="#71A837" />
+              <circle cx="390" cy="640" r="52" fill="#3F7023" />
+              <circle cx="240" cy="655" r="62" fill="#548B2D" />
+              <circle cx="110" cy="665" r="58" fill="#3C6B20" />
+              <circle cx="48" cy="560" r="40" fill="#649D32" />
+              <circle cx="235" cy="378" r="22" fill="#77B13A" />
+              <circle cx="362" cy="470" r="20" fill="#68A333" />
+              <circle cx="695" cy="530" r="22" fill="#82BC40" />
+              <circle cx="535" cy="660" r="48" fill="#4D822A" />
+            </g>
+
+            <!-- Ruy-băng tiêu đề màu xanh lá góc trên trái giống ảnh gốc -->
+            <polygon points="0,0 355,0 412,62 355,124 0,124" fill="#0A5C24" opacity="0.92" />
+            <polygon points="0,0 322,0 378,62 322,124 0,124" fill="#048C33" />
+            <text x="26" y="75" fill="#FFFFFF" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="33" font-weight="700" letter-spacing="0.5">
+              CÁC ĐỊA ĐIỂM Ở CHÙA
+            </text>
+
+            <!-- Các ghim số 1 -> 12 -->
+            ${pinsMarkup}
+          </g>
+
+          <!-- Cột chú giải màu bên phải giống ảnh gốc -->
+          <rect x="985" y="0" width="215" height="720" fill="#FFFFFF" />
+          <g font-family="Be Vietnam Pro, Arial, sans-serif" font-size="14.5" font-weight="700">
+            <!-- Nhóm Xanh Dương (1 - 5) -->
+            <g fill="#1A82C4">
+              <text x="1002" y="34">1 - Cổng chùa</text>
+              <text x="1002" y="60">2 - Tầng 1: Như Lai Thiền</text>
+              <text x="1002" y="79">Đường (Lớp học)</text>
+              <text x="1002" y="105">2 - Tầng 2: Chánh Điện</text>
+              <text x="1002" y="131">3 - Tầng 2: Hậu tổ</text>
+              <text x="1002" y="157">4 - Tầng 2: Điện thánh</text>
+              <text x="1002" y="183">5 - Rạp Văn Phòng</text>
+            </g>
+
+            <!-- Nhóm Vàng Cam (6 - 10) -->
+            <g fill="#E39B38">
+              <text x="1002" y="232">6 - Tầng 1: Văn Phòng</text>
+              <text x="1002" y="258">6 - Tầng 2: Tịnh Quang</text>
+              <text x="1002" y="284">7 - Hồ Tâm</text>
+              <text x="1002" y="310">8 - Hầm: Tầng hầm</text>
+              <text x="1002" y="336">8-1 - Tầng 1: Phòng lớn</text>
+              <text x="1002" y="362">8-2 - Tầng 1: Phòng nhỏ 1</text>
+              <text x="1002" y="388">8-3 - Tầng 1: Phòng nhỏ 2</text>
+              <text x="1002" y="414">8 - Tầng 2: Tịnh Nhân</text>
+              <text x="1002" y="440">8 - Tầng 3: Thư viện</text>
+              <text x="1002" y="466">9 - Cầu bưởi</text>
+              <text x="1002" y="492">10 - Bến tre</text>
+            </g>
+
+            <!-- Nhóm Xanh Lá (11 - 12) -->
+            <g fill="#176335">
+              <text x="1002" y="544">11 - Tầng 1: Bếp</text>
+              <text x="1002" y="570">11 - Tầng 2: Đoàn quán</text>
+              <text x="1002" y="596">12 - Tầng 1: Bếp</text>
+              <text x="1002" y="622">12 - Tầng 2: Lớp học Anh</text>
+              <text x="1002" y="641">văn</text>
+            </g>
+          </g>
+        </svg>
+      `;
+    }
+
+    function buildMapLocationsGridHtml() {
+      const q = normalizeKey(appState.mapSearch);
+      const badgeStyles = {
+        blue: "bg-sky-600 text-white",
+        amber: "bg-amber-500 text-white",
+        green: "bg-emerald-700 text-white"
+      };
+
+      const filtered = TEMPLE_LOCATIONS.filter((loc) => {
+        if (!q) return true;
+        return normalizeKey(`${loc.code} ${loc.title} ${loc.detail}`).includes(q);
+      });
+
+      if (filtered.length === 0) {
+        return `<div class="sm:col-span-2 lg:col-span-3 text-center py-6 text-sm text-lotus-600">Không tìm thấy địa điểm phù hợp.</div>`;
+      }
+
+      return filtered.map((loc) => `
+        <div class="flex items-start gap-3 p-3.5 bg-white rounded-xl border border-lotus-200/80 shadow-sm">
+          <span class="shrink-0 w-9 h-9 rounded-full ${badgeStyles[loc.group] || badgeStyles.blue} text-xs font-bold flex items-center justify-center">
+            ${escapeHtml(loc.code)}
+          </span>
+          <div class="min-w-0">
+            <p class="text-sm font-semibold text-lotus-900 leading-snug">${escapeHtml(loc.title)}</p>
+            <p class="text-xs text-lotus-600 mt-0.5 leading-relaxed">${escapeHtml(loc.detail)}</p>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderMapView(container) {
+      if (!container) return;
+
+      const mapMediaHtml = !appState.mapImageFailed
+        ? `<img src="${escapeHtml(TEMPLE_MAP_IMAGE_URL)}"
+            alt="Sơ đồ các địa điểm tại Tự Viện Phước Duyên"
+            onerror="handleMapImageError()"
+            onclick="openMapZoomModal()"
+            class="w-full h-auto block cursor-zoom-in" />`
+        : `<div onclick="openMapZoomModal()" class="w-full cursor-zoom-in">${buildRealisticTempleSvg()}</div>`;
+
+      container.innerHTML = `
+        <div class="space-y-5">
+          <div class="bg-white rounded-2xl border border-lotus-200/90 shadow-sm p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center shrink-0">
+                <i data-lucide="map" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h2 class="font-serif text-xl sm:text-2xl font-bold text-lotus-900">Sơ Đồ Tự Viện Phước Duyên</h2>
+                <a href="${escapeHtml(DIRECTIONS_CONFIG.mapsUrl)}" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 text-xs sm:text-sm text-sage-700 hover:text-sage-900 underline decoration-sage-300 underline-offset-2 transition">
+                  <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                  <span>${escapeHtml(DIRECTIONS_CONFIG.address)}</span>
+                </a>
+              </div>
+            </div>
+            <button type="button" onclick="openMapZoomModal()"
+              class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-sage-700 hover:bg-sage-800 text-white text-xs sm:text-sm font-semibold self-start sm:self-center transition">
+              <i data-lucide="zoom-in" class="w-4 h-4"></i>
+              <span>Phóng to</span>
+            </button>
+          </div>
+
+          <!-- Khung hiển thị sơ đồ chùa sạch đẹp như Canva -->
+          <div class="bg-white rounded-2xl border border-lotus-200/90 shadow-sm overflow-hidden">
+            ${mapMediaHtml}
+          </div>
+
+          <!-- Bảng tra cứu nhanh 12 khu vực -->
+          <div class="space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <h3 class="font-serif text-lg font-bold text-lotus-900">Tra cứu nhanh địa điểm</h3>
+              <div class="relative w-full sm:w-72">
+                <i data-lucide="search" class="w-4 h-4 text-lotus-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                <input type="text" value="${escapeHtml(appState.mapSearch)}"
+                  oninput="setMapSearch(this.value)"
+                  placeholder="Tìm Chánh Điện, Hồ Tâm, Bếp..."
+                  class="w-full pl-9 pr-3.5 py-2 rounded-xl bg-white border border-lotus-200 text-xs sm:text-sm text-lotus-900 placeholder:text-lotus-400 focus:outline-none focus:ring-2 focus:ring-sage-500/30 focus:border-sage-500 transition" />
+              </div>
+            </div>
+            <div id="mapLocationsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              ${buildMapLocationsGridHtml()}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ---------------- TAB 5: ĐƯỜNG ĐẾN CHÙA (VIDEO GOOGLE DRIVE) ---------------- */
+    function extractGoogleDriveEmbedUrl(url) {
+      const s = String(url || "").trim();
+      if (!s) return "";
+      const fileMatch = s.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (fileMatch) return `https://drive.google.com/file/d/${fileMatch[1]}/preview`;
+      const openMatch = s.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (openMatch && /drive\.google\.com/i.test(s)) {
+        return `https://drive.google.com/file/d/${openMatch[1]}/preview`;
+      }
+      if (/drive\.google\.com\/.*\/preview/i.test(s)) return s;
+      return "";
+    }
+
+    function setDirectionsAspect(ratio) {
+      appState.directionsAspect = ratio;
+      renderDirectionsView(document.getElementById("sheetContentContainer"));
+      safeCreateIcons();
+    }
+
+    function selectDirectionsVideo(videoId) {
+      appState.activeVideoId = videoId;
+      renderDirectionsView(document.getElementById("sheetContentContainer"));
+      safeCreateIcons();
+    }
+
+    function renderDirectionsView(container) {
+      if (!container) return;
+      const videos = DIRECTIONS_CONFIG.videos || [];
+      const activeVideo = videos.find((v) => v.id === appState.activeVideoId) || videos[0] || {
+        title: "Video hướng dẫn đường đến chùa",
+        subtitle: "",
+        driveUrl: ""
+      };
+      const embedUrl = extractGoogleDriveEmbedUrl(activeVideo.driveUrl);
+      const isVertical = appState.directionsAspect === "9:16";
+
+      const videoSwitcherHtml = videos.length > 1
+        ? `<div class="flex flex-wrap gap-2 mb-3">
+            ${videos.map((v) => {
+              const active = v.id === activeVideo.id;
+              return `<button type="button" onclick="selectDirectionsVideo('${escapeHtml(v.id)}')"
+                class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${
+                  active ? "bg-sage-700 text-white border-sage-700" : "bg-white text-lotus-800 border-lotus-200 hover:bg-lotus-100"
+                }">${escapeHtml(v.title)}</button>`;
+            }).join("")}
+          </div>`
+        : "";
+
+      const playerFrameClass = isVertical
+        ? "w-full max-w-[300px] sm:max-w-[340px] mx-auto aspect-[9/16]"
+        : "w-full aspect-video";
+
+      const playerHtml = embedUrl
+        ? `
+          <div class="${playerFrameClass} rounded-2xl overflow-hidden bg-black border border-lotus-200 shadow-inner">
+            <iframe src="${escapeHtml(embedUrl)}"
+              title="${escapeHtml(activeVideo.title)}"
+              class="w-full h-full border-0"
+              allow="autoplay; fullscreen; picture-in-picture"
+              allowfullscreen
+              loading="lazy"></iframe>
+          </div>
+          <div class="mt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <p class="text-[11px] sm:text-xs text-lotus-600">
+              Nếu video chưa tự phát, bạn hãy nhấn nút bên cạnh để mở xem trực tiếp trên Google Drive.
+            </p>
+            <a href="${escapeHtml(activeVideo.driveUrl)}" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-lotus-100 hover:bg-lotus-200 text-xs sm:text-sm font-semibold text-sage-800 whitespace-nowrap shrink-0 self-start sm:self-center transition">
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+              <span>Mở video trên Google Drive</span>
+            </a>
+          </div>
+        `
+        : `
+          <div class="${playerFrameClass} rounded-2xl bg-gradient-to-br from-sage-50 via-lotus-50 to-lotus-100 border-2 border-dashed border-lotus-300 flex flex-col items-center justify-center text-center p-6 sm:p-8">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white border border-lotus-200 shadow-sm text-sage-700 flex items-center justify-center mb-3.5">
+              <i data-lucide="video" class="w-7 h-7 sm:w-8 sm:h-8"></i>
+            </div>
+            <h3 class="font-serif text-base sm:text-lg font-bold text-lotus-900 mb-1.5">
+              Video hướng dẫn đang được cập nhật
+            </h3>
+            <p class="text-xs sm:text-sm text-lotus-700 max-w-md leading-relaxed">
+              Ban Tổ Chức sẽ sớm bổ sung video lộ trình chi tiết từ Google Drive tại đây. Trong lúc chờ đợi, bạn có thể nhấn <strong>Mở Google Maps</strong> bên dưới để xem đường đi trực tiếp.
+            </p>
+          </div>
+        `;
+
+      container.innerHTML = `
+        <div class="space-y-5">
+          <!-- Tiêu đề tab -->
+          <div class="bg-white rounded-2xl border border-lotus-200/90 shadow-sm p-5 sm:p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-sage-100 text-sage-700 flex items-center justify-center shrink-0">
+                  <i data-lucide="navigation" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h2 class="font-serif text-xl sm:text-2xl font-bold text-lotus-900">Đường Đến Chùa</h2>
+                  <p class="text-xs sm:text-sm text-lotus-600">${escapeHtml(activeVideo.subtitle || "Hướng dẫn lộ trình di chuyển đến Tự Viện Phước Duyên")}</p>
+                </div>
+              </div>
+
+              <!-- Chuyển tỉ lệ khung ngang / dọc cho video -->
+              <div class="inline-flex items-center gap-1 p-1 bg-lotus-100 rounded-xl self-start sm:self-center">
+                <button type="button" onclick="setDirectionsAspect('16:9')"
+                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+                    !isVertical ? "bg-white text-sage-800 shadow-sm" : "text-lotus-700 hover:text-lotus-900"
+                  }">
+                  <i data-lucide="rectangle-horizontal" class="w-3.5 h-3.5"></i>
+                  <span>Ngang (16:9)</span>
+                </button>
+                <button type="button" onclick="setDirectionsAspect('9:16')"
+                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+                    isVertical ? "bg-white text-sage-800 shadow-sm" : "text-lotus-700 hover:text-lotus-900"
+                  }">
+                  <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+                  <span>Dọc (9:16)</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Khung phát video Google Drive -->
+          <div class="bg-white rounded-2xl border border-lotus-200/90 shadow-sm p-4 sm:p-6">
+            ${videoSwitcherHtml}
+            <h3 class="text-sm sm:text-base font-semibold text-lotus-900 mb-3">${escapeHtml(activeVideo.title)}</h3>
+            ${playerHtml}
+          </div>
+
+          <!-- Thông tin điểm đến & Lưu ý di chuyển -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-white rounded-2xl border border-lotus-200/90 shadow-sm p-5 space-y-4">
+              <div class="flex items-center gap-2.5">
+                <i data-lucide="map-pin" class="w-5 h-5 text-sage-700"></i>
+                <h3 class="font-serif text-lg font-bold text-lotus-900">Thông Tin Điểm Đến</h3>
+              </div>
+
+              <div class="space-y-2 text-xs sm:text-sm text-lotus-800">
+                <p class="font-semibold text-base text-lotus-900">${escapeHtml(DIRECTIONS_CONFIG.placeName)}</p>
+                <a href="${escapeHtml(DIRECTIONS_CONFIG.mapsUrl)}" target="_blank" rel="noopener noreferrer"
+                  class="flex items-start gap-2 hover:text-sage-800 transition">
+                  <i data-lucide="home" class="w-4 h-4 text-lotus-500 mt-0.5 shrink-0"></i>
+                  <span class="underline decoration-lotus-300 underline-offset-2">${escapeHtml(DIRECTIONS_CONFIG.address)}</span>
+                </a>
+                <a href="${escapeHtml(DIRECTIONS_CONFIG.mapsUrl)}" target="_blank" rel="noopener noreferrer"
+                  class="flex items-center gap-2 text-lotus-600 hover:text-sage-800 font-mono text-xs transition">
+                  <i data-lucide="compass" class="w-4 h-4 text-lotus-500 shrink-0"></i>
+                  <span class="underline decoration-lotus-300 underline-offset-2">${escapeHtml(DIRECTIONS_CONFIG.coordinates)}</span>
+                </a>
+              </div>
+
+              <div class="flex flex-wrap gap-2 pt-1">
+                <a href="${escapeHtml(DIRECTIONS_CONFIG.mapsUrl)}" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-sage-700 hover:bg-sage-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+                  <i data-lucide="map-pinned" class="w-4 h-4"></i>
+                  <span>Mở Google Maps</span>
+                </a>
+                <button type="button" onclick="switchTab('map')"
+                  class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-lotus-100 hover:bg-lotus-200 text-lotus-900 text-xs sm:text-sm font-semibold transition">
+                  <i data-lucide="map" class="w-4 h-4"></i>
+                  <span>Xem sơ đồ chùa</span>
+                </button>
+                <button type="button" onclick="switchTab('schedule')"
+                  class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-lotus-100 hover:bg-lotus-200 text-lotus-900 text-xs sm:text-sm font-semibold transition">
+                  <i data-lucide="calendar-clock" class="w-4 h-4"></i>
+                  <span>Xem chương trình</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-sage-50/70 rounded-2xl border border-sage-200 p-5 space-y-3">
+              <div class="flex items-center gap-2.5">
+                <i data-lucide="info" class="w-5 h-5 text-sage-700"></i>
+                <h3 class="font-serif text-lg font-bold text-sage-900">Lưu Ý Khi Di Chuyển</h3>
+              </div>
+              <ul class="space-y-2.5 text-xs sm:text-sm text-sage-900 leading-relaxed">
+                <li class="flex items-start gap-2">
+                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-sage-600 shrink-0"></span>
+                  <span>Bạn nên đến sớm hơn giờ báo danh khoảng 15–20 phút để gửi xe và sắp xếp hành lý thong thả.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-sage-600 shrink-0"></span>
+                  <span>Khi đi vào kiệt 8/60 Phạm Tu, vui lòng đi chậm, giữ trật tự để tôn trọng không gian sinh hoạt xung quanh.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-sage-600 shrink-0"></span>
+                  <span>Gửi xe ngay ngắn theo hướng dẫn của Ban Tổ Chức tại khu vực cổng chùa (số 1 trên sơ đồ).</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-sage-600 shrink-0"></span>
+                  <span>Nếu cần hỗ trợ chỉ đường, bạn hãy nhắn tin vào nhóm Zalo khóa tu để được đón kịp thời nhé.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ---------------- TAB TỰ ĐỘNG CHO CÁC SHEET BỔ SUNG SAU ---------------- */
+    function renderGenericSheetView(container, sheet) {
+      if (!container) return;
+      const rows = appState.sheetData[sheet.sheetName] || [];
+      if (rows.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-lotus-200 p-8 text-center text-lotus-600 text-sm">
+            Dữ liệu cho mục <strong>${escapeHtml(sheet.label)}</strong> đang được cập nhật.
+          </div>
+        `;
+        return;
+      }
+
+      const columns = Object.keys(rows[0]);
+      const desktopTable = `
+        <div class="hidden md:block bg-white rounded-2xl border border-lotus-200 shadow-sm overflow-x-auto">
+          <table class="w-full text-sm text-left border-collapse">
+            <thead>
+              <tr class="bg-sage-100 text-sage-900">
+                ${columns.map((col) => `<th class="px-4 py-3 font-semibold border-b border-lotus-200">${escapeHtml(col)}</th>`).join("")}
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map((row, i) => `
+                <tr class="${i % 2 === 1 ? "bg-lotus-50/40" : "bg-white"} border-b border-lotus-100 last:border-b-0">
+                  ${columns.map((col) => `<td class="px-4 py-3 text-lotus-900 align-top">${escapeHtml(row[col])}</td>`).join("")}
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      const mobileCards = `
+        <div class="md:hidden space-y-3">
+          ${rows.map((row) => `
+            <div class="bg-white rounded-2xl border border-lotus-200 shadow-sm p-4 space-y-2">
+              ${columns.map((col) => `
+                <div class="text-xs leading-relaxed">
+                  <span class="font-semibold text-sage-800">${escapeHtml(col)}:</span>
+                  <span class="text-lotus-900 ml-1">${escapeHtml(row[col])}</span>
+                </div>
+              `).join("")}
+            </div>
+          `).join("")}
+        </div>
+      `;
+
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="bg-white rounded-2xl border border-lotus-200 shadow-sm p-5">
+            <h2 class="font-serif text-xl font-bold text-lotus-900">${escapeHtml(sheet.label)}</h2>
+          </div>
+          ${desktopTable}
+          ${mobileCards}
+        </div>
+      `;
+    }
+
+    /**
+     * ============================================================================
+     * PHẦN 8: KHỞI TẠO ỨNG DỤNG
+     * ============================================================================
+     */
+    function initApp() {
+      try {
+        // Nạp trước dữ liệu dự phòng để hiển thị tức thì
+        Object.keys(FALLBACK_DATA).forEach((key) => {
+          if (!appState.sheetData[key]) {
+            appState.sheetData[key] = FALLBACK_DATA[key];
+          }
+        });
+
+        renderTabs();
+        renderCurrentTab();
+        updateLiveStatus();
+
+        // Cập nhật đồng hồ đếm ngược mỗi giây (tránh tạo trùng bộ đếm)
+        if (window.__retreatTimerId) {
+          clearInterval(window.__retreatTimerId);
+        }
+        window.__retreatTimerId = setInterval(updateLiveStatus, 1000);
+
+        // Đồng bộ dữ liệu mới nhất trực tiếp từ Google Sheets (ẩn thông báo)
+        refreshAllSheets(true);
+        // Đóng các popup đang mở bằng phím Escape (tránh gắn trùng sự kiện)
+        if (!window.__retreatKeydownBound) {
+          window.__retreatKeydownBound = true;
+          document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") {
+              closeMapZoomModal();
+              closePreparationModal();
+            }
+          });
+        }
+      } catch (err) {
+        console.error("Lỗi khởi tạo ứng dụng:", err);
+        showToast("Đã xảy ra lỗi khi khởi tạo trang, vui lòng tải lại.", "error");
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
