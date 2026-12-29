@@ -4,6 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cùng Chánh Tâm - Một Ngày Một Đêm An Lạc</title>
+  <meta name="description" content="Cổng thông tin khóa tu Cùng Chánh Tâm – Một Ngày Một Đêm An Lạc (31/12/2026 – 01/01/2027) tại Tự Viện Phước Duyên, TP. Huế." />
+
+  <!-- Open Graph / Thumbnail khi chia sẻ qua Zalo, Messenger, Facebook... -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:site_name" content="Cùng Chánh Tâm" />
+  <meta property="og:title" content="Cùng Chánh Tâm - Một Ngày Một Đêm An Lạc" />
+  <meta property="og:description" content="Cổng thông tin khóa tu: Lịch trình, Nội quy, Nhóm Zalo, Sơ đồ chùa và Đường đến Tự Viện Phước Duyên, TP. Huế." />
+  <meta property="og:image" content="assets/thumbnail.webp" />
+  <meta property="og:image:type" content="image/webp" />
+  <meta property="og:image:alt" content="Khóa tu Cùng Chánh Tâm - Một Ngày Một Đêm An Lạc" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Cùng Chánh Tâm - Một Ngày Một Đêm An Lạc" />
+  <meta name="twitter:description" content="Cổng thông tin khóa tu: Lịch trình, Nội quy, Nhóm Zalo, Sơ đồ chùa và Đường đến Tự Viện Phước Duyên, TP. Huế." />
+  <meta name="twitter:image" content="assets/thumbnail.webp" />
 
   <!-- Favicon (hỗ trợ cả trình duyệt máy tính và điện thoại) -->
   <link rel="icon" type="image/png" href="assets/favicon.png" />
@@ -146,7 +163,7 @@
         <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-sm text-white/90">
           <span class="inline-flex items-center gap-1.5">
             <i data-lucide="calendar-days" class="w-4 h-4 text-amber-300"></i>
-            31/12/2026 – 01/01/2027
+            <span id="headerRetreatDate">31/12/2026 – 01/01/2027</span>
           </span>
           <a href="https://www.google.com/maps/search/?api=1&amp;query=16.4596993,107.5408373" target="_blank" rel="noopener noreferrer"
             title="Mở vị trí Tự Viện Phước Duyên trên Google Maps"
@@ -157,20 +174,14 @@
         </div>
       </div>
 
-      <!-- Thẻ trạng thái trực tiếp (Đếm ngược / Hoạt động đang diễn ra) -->
-      <div id="liveStatusBanner" class="mt-5 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-amber-400/20 border border-amber-300/30 flex items-center justify-center shrink-0">
-            <i data-lucide="sparkles" class="w-5 h-5 text-amber-200"></i>
-          </div>
-          <div>
-            <p id="liveStatusLabel" class="text-xs uppercase tracking-wider text-amber-200 font-semibold">Đang kiểm tra lịch trình...</p>
-            <p id="liveStatusText" class="text-sm sm:text-base font-semibold text-white"></p>
-          </div>
+      <!-- Thẻ trạng thái trực tiếp (Hoạt động đang diễn ra) -->
+      <div id="liveStatusBanner" class="mt-5 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-3.5 sm:p-4 flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-400/20 border border-amber-300/30 flex items-center justify-center shrink-0">
+          <i data-lucide="sparkles" class="w-5 h-5 text-amber-200"></i>
         </div>
-        <div id="liveCountdownBadge" class="inline-flex items-center gap-2 bg-black/20 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-semibold text-amber-100 self-start sm:self-center">
-          <i data-lucide="clock" class="w-4 h-4 text-amber-300"></i>
-          <span id="countdownTimer">--:--:--</span>
+        <div>
+          <p id="liveStatusLabel" class="text-xs uppercase tracking-wider text-amber-200 font-semibold">Đang kiểm tra lịch trình...</p>
+          <p id="liveStatusText" class="text-sm sm:text-base font-semibold text-white"></p>
         </div>
       </div>
     </div>
@@ -275,11 +286,11 @@
   <!-- ==================== JAVASCRIPT LOGIC ==================== -->
   <script>
     /**
-     * ============================================================================
-     * PHẦN 1: CẤU HÌNH GOOGLE SHEET CHÍNH THỨC
-     * ============================================================================
-     * Khi có thêm sheet mới (VD: THONG_BAO, PHAN_NHOM, THUC_DON...), chỉ cần thêm
-     * 1 dòng vào DEFAULT_SHEETS với type: "generic" — web sẽ tự động hiển thị!
+- ============================================================================
+- PHẦN 1: CẤU HÌNH GOOGLE SHEET CHÍNH THỨC
+- ============================================================================
+- Khi có thêm sheet mới (VD: THONG_BAO, PHAN_NHOM, THUC_DON...), chỉ cần thêm
+- 1 dòng vào DEFAULT_SHEETS với type: "generic" — web sẽ tự động hiển thị!
      */
     const DEFAULT_SHEET_ID = "19CoRPOydrG4G4HbXO9rdGLfcGz2Mm2FQgotKMFJH-2o";
 
@@ -327,19 +338,19 @@
     ];
 
     /**
-     * Đường dẫn ảnh sơ đồ chùa:
-     * Đặt file ảnh "image_ec61fc.jpg" cùng thư mục với index.html khi đưa lên web,
-     * hoặc thay bằng đường dẫn URL ảnh công khai.
+- Đường dẫn ảnh sơ đồ chùa:
+- Đặt file ảnh "image_ec61fc.jpg" cùng thư mục với index.html khi đưa lên web,
+- hoặc thay bằng đường dẫn URL ảnh công khai.
      */
     const TEMPLE_MAP_IMAGE_URL = "image_ec61fc.jpg";
 
     /**
-     * Cấu hình hướng dẫn đường đến chùa bằng video Google Drive:
-     * - Sau khi có video trên Google Drive, bật quyền chia sẻ
-     *   "Bất kỳ ai có đường liên kết đều có thể xem" (Viewer).
-     * - Dán đường dẫn Drive vào trường `driveUrl` bên dưới — trang web sẽ tự động
-     *   chuyển sang trình phát nhúng (/preview) tương thích máy tính và điện thoại.
-     * - Bạn có thể thêm nhiều mục vào mảng `videos` nếu có nhiều lộ trình khác nhau.
+- Cấu hình hướng dẫn đường đến chùa bằng video Google Drive:
+- - Sau khi có video trên Google Drive, bật quyền chia sẻ
+-   "Bất kỳ ai có đường liên kết đều có thể xem" (Viewer).
+- - Dán đường dẫn Drive vào trường `driveUrl` bên dưới — trang web sẽ tự động
+-   chuyển sang trình phát nhúng (/preview) tương thích máy tính và điện thoại.
+- - Bạn có thể thêm nhiều mục vào mảng `videos` nếu có nhiều lộ trình khác nhau.
      */
     const DIRECTIONS_CONFIG = {
       placeName: "Tự Viện Phước Duyên",
@@ -352,17 +363,20 @@
           title: "Video hướng dẫn đường đến Tự Viện Phước Duyên",
           subtitle: "Lộ trình di chuyển chi tiết vào cổng chùa dành cho khóa sinh",
           duration: "",
-          driveUrl: "https://drive.google.com/file/d/1fA_GZhnHoG2H_ptEjMtsE12OC-8i9Anf/view?usp=sharing"
+          driveUrl: "https://drive.google.com/file/d/1fA_GZhnHoG2H_ptEjMtsE12OC-8i9Anf/view?usp=sharing",
+          // Khuyên dùng trên điện thoại: tải video (MP4, H.264 + AAC) lên cùng web rồi ghi
+          // đường dẫn vào đây, ví dụ "assets/duong-den-chua.mp4". Để trống thì dùng Google Drive.
+          videoUrl: ""
         }
       ]
     };
 
     /**
-     * ============================================================================
-     * PHẦN 2: DỮ LIỆU DỰ PHÒNG (FALLBACK_DATA) & ĐỊA ĐIỂM SƠ ĐỒ (TEMPLE_LOCATIONS)
-     * ============================================================================
-     * Dữ liệu này hiển thị tức thì trước khi Google Sheet tải xong hoặc khi
-     * trình duyệt không kết nối được tới Google Sheets.
+- ============================================================================
+- PHẦN 2: DỮ LIỆU DỰ PHÒNG (FALLBACK_DATA) & ĐỊA ĐIỂM SƠ ĐỒ (TEMPLE_LOCATIONS)
+- ============================================================================
+- Dữ liệu này hiển thị tức thì trước khi Google Sheet tải xong hoặc khi
+- trình duyệt không kết nối được tới Google Sheets.
      */
     const FALLBACK_DATA = {
       KHUNG_CHUONG_TRINH: [
@@ -431,9 +445,9 @@
     ];
 
     /**
-     * ============================================================================
-     * PHẦN 3: TRẠNG THÁI ỨNG DỤNG (APP STATE)
-     * ============================================================================
+- ============================================================================
+- PHẦN 3: TRẠNG THÁI ỨNG DỤNG (APP STATE)
+- ============================================================================
      */
     const appState = {
       activeTabId: DEFAULT_SHEETS[0].id,
@@ -452,9 +466,9 @@
     };
 
     /**
-     * ============================================================================
-     * PHẦN 4: TIỆN ÍCH CHUNG (UTILS)
-     * ============================================================================
+- ============================================================================
+- PHẦN 4: TIỆN ÍCH CHUNG (UTILS)
+- ============================================================================
      */
     function escapeHtml(str) {
       if (str === null || str === undefined) return "";
@@ -573,9 +587,9 @@
     }
 
     /**
-     * ============================================================================
-     * PHẦN 5: ĐỌC DỮ LIỆU TRỰC TIẾP TỪ GOOGLE SHEETS (GVIZ JSON)
-     * ============================================================================
+- ============================================================================
+- PHẦN 5: ĐỌC DỮ LIỆU TRỰC TIẾP TỪ GOOGLE SHEETS (GVIZ JSON)
+- ============================================================================
      */
     async function fetchGoogleSheet(sheetName) {
       const url = `https://docs.google.com/spreadsheets/d/${DEFAULT_SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(sheetName)}`;
@@ -645,6 +659,7 @@
         renderCurrentTab();
       }
       updateLiveStatus();
+      updateHeaderRetreatDate();
 
       if (!silent) {
         if (loadedLiveCount > 0) {
@@ -667,9 +682,9 @@
     }
 
     /**
-     * ============================================================================
-     * PHẦN 6: ĐIỀU HƯỚNG TAB & TRẠNG THÁI TRỰC TIẾP / ĐẾM NGƯỢC
-     * ============================================================================
+- ============================================================================
+- PHẦN 6: ĐIỀU HƯỚNG TAB & TRẠNG THÁI TRỰC TIẾP
+- ============================================================================
      */
     /** Hiển thị khung loader hoa sen nhẹ nhàng trong lúc chuyển tab */
     function renderTabLoader(sheet) {
@@ -819,26 +834,28 @@
       });
     }
 
-    /** Định dạng khoảng thời gian còn lại thành chuỗi dễ đọc */
-    function formatRemaining(ms) {
-      const totalSec = Math.max(0, Math.floor(ms / 1000));
-      const days = Math.floor(totalSec / 86400);
-      const hours = Math.floor((totalSec % 86400) / 3600);
-      const mins = Math.floor((totalSec % 3600) / 60);
-      const secs = totalSec % 60;
+    /** Cập nhật khoảng thời gian khóa tu ở header lấy từ khung chương trình */
+    function updateHeaderRetreatDate() {
+      const el = document.getElementById("headerRetreatDate");
+      if (!el) return;
+
+      const timedEvents = getScheduleEvents()
+        .filter((ev) => ev.startDT && ev.endDT)
+        .sort((a, b) => a.startDT - b.startDT);
+      if (timedEvents.length === 0) return;
+
       const pad = (n) => String(n).padStart(2, "0");
-      if (days > 0) {
-        return `${days} ngày ${pad(hours)}:${pad(mins)}:${pad(secs)}`;
-      }
-      return `${pad(hours)}:${pad(mins)}:${pad(secs)}`;
+      const fmt = (d) => `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`;
+      const startText = fmt(timedEvents[0].startDT);
+      const endText = fmt(timedEvents[timedEvents.length - 1].endDT);
+      el.textContent = startText === endText ? startText : `${startText} – ${endText}`;
     }
 
-    /** Cập nhật thẻ trạng thái trực tiếp và đồng hồ đếm ngược trên Banner */
+    /** Cập nhật thẻ trạng thái trực tiếp trên Banner */
     function updateLiveStatus() {
       const labelEl = document.getElementById("liveStatusLabel");
       const textEl = document.getElementById("liveStatusText");
-      const timerEl = document.getElementById("countdownTimer");
-      if (!labelEl || !textEl || !timerEl) return;
+      if (!labelEl || !textEl) return;
 
       const timedEvents = getScheduleEvents()
         .filter((ev) => ev.startDT && ev.endDT)
@@ -848,7 +865,6 @@
         labelEl.textContent = "Lịch trình khóa tu";
         textEl.textContent = "";
         textEl.classList.add("hidden");
-        timerEl.textContent = "--:--:--";
         return;
       }
 
@@ -857,10 +873,9 @@
       const last = timedEvents[timedEvents.length - 1];
 
       if (now < first.startDT) {
-        labelEl.textContent = "Đếm ngược đến giờ khai khóa";
-        textEl.textContent = "";
-        textEl.classList.add("hidden");
-        timerEl.textContent = formatRemaining(first.startDT - now);
+        labelEl.textContent = "Sắp diễn ra";
+        textEl.textContent = `Hoạt động đầu tiên: ${first.activity} (${first.timeRange})`;
+        textEl.classList.remove("hidden");
         return;
       }
 
@@ -869,7 +884,6 @@
         labelEl.textContent = "Đang diễn ra";
         textEl.textContent = `${current.activity} (${current.timeRange})`;
         textEl.classList.remove("hidden");
-        timerEl.textContent = formatRemaining(current.endDT - now);
         return;
       }
 
@@ -878,7 +892,6 @@
         labelEl.textContent = "Hoạt động tiếp theo";
         textEl.textContent = `${next.activity} (${next.timeRange})`;
         textEl.classList.remove("hidden");
-        timerEl.textContent = formatRemaining(next.startDT - now);
         return;
       }
 
@@ -886,14 +899,13 @@
         labelEl.textContent = "Khóa tu đã hoàn mãn";
         textEl.textContent = "Hẹn gặp lại các bạn trong những khóa tu tiếp theo";
         textEl.classList.remove("hidden");
-        timerEl.textContent = "Hoàn mãn";
       }
     }
 
     /**
-     * ============================================================================
-     * PHẦN 7: HIỂN THỊ NỘI DUNG TỪNG TAB (SCHEDULE, RULES, ZALO, MAP, DIRECTIONS)
-     * ============================================================================
+- ============================================================================
+- PHẦN 7: HIỂN THỊ NỘI DUNG TỪNG TAB (SCHEDULE, RULES, ZALO, MAP, DIRECTIONS)
+- ============================================================================
      */
     function renderCurrentTab() {
       const container = document.getElementById("sheetContentContainer");
@@ -1614,19 +1626,19 @@
               <polygon points="392,235 458,200 572,402 488,452" fill="url(#roofDark)" stroke="#F5EFE6" stroke-width="2" />
               <polygon points="392,235 458,200 572,402 488,452" fill="url(#tileLines)" />
               <polygon points="424,218 458,200 572,402 530,427" fill="#C47456" opacity="0.55" />
-              <line x1="425" y1="217" x2="531" y2="426" stroke="#F5EFE6" stroke-width="4" />
+              <line x1="425" y1="217" x2="531" y2="426" stroke="#F8F1E7" stroke-width="4" />
             </g>
 
             <!-- Nhà phụ nhỏ cạnh sân -->
             <g filter="url(#bldgShadow)">
               <polygon points="370,446 438,408 482,482 412,522" fill="url(#roofDark)" stroke="#F5EFE6" stroke-width="1.5" />
-              <line x1="404" y1="427" x2="447" y2="502" stroke="#F5EFE6" stroke-width="2.5" />
+              <line x1="404" y1="427" x2="447" y2="502" stroke="#F8F1E7" stroke-width="2.5" />
             </g>
 
             <!-- Khu 4 (Điện thánh) -->
             <g filter="url(#bldgShadow)">
               <polygon points="480,238 602,184 662,286 534,344" fill="url(#roofDark)" stroke="#F5EFE6" stroke-width="2" />
-              <line x1="540" y1="211" x2="598" y2="315" stroke="#F5EFE6" stroke-width="3.5" />
+              <line x1="540" y1="211" x2="598" y2="315" stroke="#F8F1E7" stroke-width="3.5" />
             </g>
 
             <!-- Khu mái tôn phụ & hành lang nối -->
@@ -1860,6 +1872,34 @@
       return "";
     }
 
+    /**
+- Trình phát Google Drive bị cắt hình khi khung hẹp (điện thoại):
+- dựng iframe ở bề rộng lớn rồi thu nhỏ cho vừa khung.
+     */
+    let driveFrameObserver = null;
+    function fitDriveFrame(container) {
+      if (driveFrameObserver) driveFrameObserver.disconnect();
+      const box = container.querySelector("[data-drive-frame]");
+      if (!box) return;
+      const frame = box.querySelector("iframe");
+      const fit = () => {
+        const w = box.clientWidth;
+        const h = box.clientHeight;
+        if (!w || !h) return;
+        const baseWidth = h > w ? 540 : 960;
+        const scale = Math.min(1, w / baseWidth);
+        frame.style.width = `${w / scale}px`;
+        frame.style.height = `${h / scale}px`;
+        frame.style.transformOrigin = "0 0";
+        frame.style.transform = `scale(${scale})`;
+      };
+      fit();
+      if (window.ResizeObserver) {
+        driveFrameObserver = new ResizeObserver(fit);
+        driveFrameObserver.observe(box);
+      }
+    }
+
     function setDirectionsAspect(ratio) {
       appState.directionsAspect = ratio;
       renderDirectionsView(document.getElementById("sheetContentContainer"));
@@ -1899,19 +1939,28 @@
         ? "w-full max-w-[300px] sm:max-w-[340px] mx-auto aspect-[9/16]"
         : "w-full aspect-video";
 
-      const playerHtml = embedUrl
+      const videoUrl = String(activeVideo.videoUrl || "").trim();
+
+      // Trình phát gốc của điện thoại: tự giữ đúng tỉ lệ, không cắt hình
+      const nativeHtml = `
+          <video src="${escapeHtml(videoUrl)}" controls playsinline preload="metadata"
+            class="block w-full h-auto max-h-[75vh] object-contain rounded-2xl bg-black"></video>
+          <p class="mt-3 text-xs text-lotus-600">Nhấn nút phát để xem. Nếu không nghe tiếng, hãy tăng âm lượng và tắt chế độ im lặng.</p>
+        `;
+
+      const playerHtml = videoUrl ? nativeHtml : embedUrl
         ? `
-          <div class="${playerFrameClass} rounded-2xl overflow-hidden bg-black border border-lotus-200 shadow-inner">
+          <div data-drive-frame class="${playerFrameClass} relative rounded-2xl overflow-hidden bg-black border border-lotus-200 shadow-inner">
             <iframe src="${escapeHtml(embedUrl)}"
               title="${escapeHtml(activeVideo.title)}"
-              class="w-full h-full border-0"
-              allow="autoplay; fullscreen; picture-in-picture"
+              class="absolute top-0 left-0 w-full h-full border-0"
+              allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
               allowfullscreen
               loading="lazy"></iframe>
           </div>
           <div class="mt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <p class="text-[11px] sm:text-xs text-lotus-600">
-              Nếu video chưa tự phát, bạn hãy nhấn nút bên cạnh để mở xem trực tiếp trên Google Drive.
+              Nhấn nút phát để xem. Nếu hình hoặc tiếng không hiển thị đúng, hãy mở video trên Google Drive.
             </p>
             <a href="${escapeHtml(activeVideo.driveUrl)}" target="_blank" rel="noopener noreferrer"
               class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-lotus-100 hover:bg-lotus-200 text-xs sm:text-sm font-semibold text-sage-800 whitespace-nowrap shrink-0 self-start sm:self-center transition">
@@ -1950,7 +1999,7 @@
               </div>
 
               <!-- Chuyển tỉ lệ khung ngang / dọc cho video -->
-              <div class="inline-flex items-center gap-1 p-1 bg-lotus-100 rounded-xl self-start sm:self-center">
+              <div class="${videoUrl ? "hidden" : "inline-flex"} items-center gap-1 p-1 bg-lotus-100 rounded-xl self-start sm:self-center">
                 <button type="button" onclick="setDirectionsAspect('16:9')"
                   class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
                     !isVertical ? "bg-white text-sage-800 shadow-sm" : "text-lotus-700 hover:text-lotus-900"
@@ -2044,6 +2093,8 @@
           </div>
         </div>
       `;
+
+      fitDriveFrame(container);
     }
 
     /* ---------------- TAB TỰ ĐỘNG CHO CÁC SHEET BỔ SUNG SAU ---------------- */
@@ -2106,9 +2157,9 @@
     }
 
     /**
-     * ============================================================================
-     * PHẦN 8: KHỞI TẠO ỨNG DỤNG
-     * ============================================================================
+- ============================================================================
+- PHẦN 8: KHỞI TẠO ỨNG DỤNG
+- ============================================================================
      */
     function initApp() {
       try {
@@ -2122,12 +2173,13 @@
         renderTabs();
         renderCurrentTab();
         updateLiveStatus();
+        updateHeaderRetreatDate();
 
-        // Cập nhật đồng hồ đếm ngược mỗi giây (tránh tạo trùng bộ đếm)
+        // Cập nhật trạng thái hoạt động định kỳ (tránh tạo trùng bộ đếm)
         if (window.__retreatTimerId) {
           clearInterval(window.__retreatTimerId);
         }
-        window.__retreatTimerId = setInterval(updateLiveStatus, 1000);
+        window.__retreatTimerId = setInterval(updateLiveStatus, 30000);
 
         // Đồng bộ dữ liệu mới nhất trực tiếp từ Google Sheets (ẩn thông báo)
         refreshAllSheets(true);
