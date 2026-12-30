@@ -1,0 +1,65 @@
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  background-color: #FAF8F3;
+  color: #2C2A26;
+}
+/* Thanh cuộn tinh tế cho thanh tab ngang trên điện thoại */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+/* Hiệu ứng chuyển tab mượt mà */
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up {
+  animation: fadeSlideUp 0.35s ease-out forwards;
+}
+/* Kiểu bảng khung chương trình trang trọng giống văn bản in */
+.formal-schedule-table {
+  border-collapse: collapse;
+  width: 100%;
+}
+.formal-schedule-table th,
+.formal-schedule-table td {
+  border: 1px solid #3D2B18;
+}
+/* Hiệu ứng loader hoa sen nhẹ nhàng khi chuyển tab */
+@keyframes lotusRipple {
+  0% { transform: scale(0.88); opacity: 0.7; }
+  70% { transform: scale(1.28); opacity: 0; }
+  100% { transform: scale(1.28); opacity: 0; }
+}
+.lotus-ripple {
+  animation: lotusRipple 1.6s ease-out infinite;
+}
+@keyframes loaderBarSlide {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(260%); }
+}
+.loader-bar-slide {
+  animation: loaderBarSlide 1.1s ease-in-out infinite;
+}
+/* Hiệu ứng mở popup chuẩn bị nhẹ nhàng */
+@keyframes modalPopIn {
+  from { opacity: 0; transform: scale(0.95) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.animate-modal-pop {
+  animation: modalPopIn 0.22s ease-out forwards;
+}
+/* Điện thoại: ảnh sơ đồ phóng to rộng hơn màn hình, vuốt để xem từng khu vực */
+@media (max-width: 767px) {
+  #mapZoomImg {
+    width: 1100px;
+    max-width: none;
+    max-height: none;
+  }
+}
